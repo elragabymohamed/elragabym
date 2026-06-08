@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Studies – Grade 3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --green: #1a5e3c;
+    --gold: #b8860b;
+    --light-green: #e8f5ee;
+    --cream: #fdf8ef;
+    --border: #c8a84b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #f0ebe0;
+    color: #222;
+    font-size: 12pt;
+    line-height: 1.7;
+  }
+
+  /* ── PAGE SHELL ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    background: var(--cream);
+    padding: 18mm 18mm 16mm 18mm;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,.18);
+    page-break-after: always;
+  }
+
+  /* ── BORDER FRAME ── */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 8mm;
+    border: 2.5px double var(--border);
+    pointer-events: none;
+  }
+
+  /* ── GEOMETRIC CORNER ORNAMENT ── */
+  .page::after {
+    content: '✦';
+    position: absolute;
+    top: 5mm; left: 50%;
+    transform: translateX(-50%);
+    font-size: 18pt;
+    color: var(--gold);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 297mm;
+    background: linear-gradient(160deg, #0d3d26 0%, #1a5e3c 60%, #2a7a50 100%);
+    color: white;
+    text-align: center;
+    padding: 20mm;
+  }
+  .cover::before { border-color: rgba(200,168,75,.6); }
+  .cover::after { color: rgba(200,168,75,.8); }
+
+  .cover .arabic-basmala {
+    font-family: 'Amiri', serif;
+    font-size: 28pt;
+    color: var(--gold);
+    margin-bottom: 8mm;
+  }
+  .cover .geo-band {
+    width: 80%;
+    height: 6mm;
+    background: repeating-linear-gradient(
+      90deg, var(--gold) 0, var(--gold) 4mm, transparent 4mm, transparent 8mm
+    );
+    margin: 5mm 0;
+    opacity: .7;
+  }
+  .cover h1 {
+    font-family: 'Amiri', serif;
+    font-size: 34pt;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin: 4mm 0;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: rgba(255,255,255,.85);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3mm;
+  }
+  .cover .grade-tag {
+    display: inline-block;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 2mm 10mm;
+    font-size: 13pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6mm;
+  }
+  .cover .star-row { font-size: 22pt; color: var(--gold); margin: 6mm 0 2mm; letter-spacing: 6px; }
+  .cover .domains {
+    margin-top: 8mm;
+    display: flex;
+    gap: 6mm;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cover .domain-chip {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(200,168,75,.5);
+    color: rgba(255,255,255,.9);
+    padding: 2mm 6mm;
+    font-size: 10pt;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ── TOC ── */
+  .toc-domain { margin-bottom: 7mm; }
+  .toc-domain-title {
+    font-family: 'Amiri', serif;
+    font-size: 14pt;
+    color: var(--green);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 1mm;
+    margin-bottom: 3mm;
+    font-weight: 700;
+  }
+  .toc-entry {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5pt;
+    padding: 0.5mm 0 0.5mm 4mm;
+    border-bottom: 1px dotted #ccc;
+  }
+  .toc-entry:hover { background: var(--light-green); }
+  .toc-page { color: var(--gold); font-weight: 700; }
+
+  /* ── CHAPTER / DOMAIN DIVIDER ── */
+  .domain-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 297mm;
+    text-align: center;
+  }
+  .domain-divider .domain-icon { font-size: 60pt; margin-bottom: 6mm; }
+  .domain-divider h2 {
+    font-family: 'Amiri', serif;
+    font-size: 36pt;
+    color: var(--green);
+    margin-bottom: 3mm;
+  }
+  .domain-divider .domain-tagline {
+    font-size: 13pt;
+    color: #555;
+    font-style: italic;
+    max-width: 120mm;
+  }
+  .domain-divider .geo-row {
+    display: flex;
+    gap: 4mm;
+    margin: 8mm 0;
+    font-size: 22pt;
+    color: var(--gold);
+  }
+
+  /* ── LESSON HEADER ── */
+  .lesson-header {
+    background: var(--green);
+    color: white;
+    padding: 5mm 8mm;
+    margin: -18mm -18mm 7mm -18mm;
+    position: relative;
+  }
+  .lesson-header .lesson-number {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 1mm;
+  }
+  .lesson-header h3 {
+    font-family: 'Amiri', serif;
+    font-size: 20pt;
+    font-weight: 700;
+    color: #fff;
+  }
+  .lesson-header .domain-label {
+    position: absolute;
+    top: 4mm; right: 7mm;
+    font-size: 8pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 1mm 3mm;
+  }
+
+  /* ── LESSON BODY ── */
+  .lesson-objectives {
+    background: var(--light-green);
+    border-left: 4px solid var(--green);
+    padding: 3mm 5mm;
+    margin-bottom: 5mm;
+    font-size: 10pt;
+  }
+  .lesson-objectives strong { color: var(--green); display: block; margin-bottom: 1mm; }
+  .lesson-objectives li { margin-left: 5mm; }
+
+  h4 {
+    font-family: 'Amiri', serif;
+    font-size: 13pt;
+    color: var(--green);
+    margin: 5mm 0 2mm;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1mm;
+  }
+
+  p { margin-bottom: 3mm; font-size: 11pt; }
+
+  ul, ol { margin-left: 6mm; margin-bottom: 3mm; font-size: 11pt; }
+  li { margin-bottom: 1mm; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border: 1.5px solid var(--border);
+    background: #fffdf3;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border-radius: 2px;
+    font-size: 11pt;
+  }
+  .callout.hadith {
+    background: #f4f9f4;
+    border-left: 5px solid var(--green);
+    font-style: italic;
+  }
+  .callout.quran {
+    background: #f9f5e8;
+    border-left: 5px solid var(--gold);
+  }
+  .callout.quran .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 16pt;
+    text-align: right;
+    direction: rtl;
+    display: block;
+    margin-bottom: 2mm;
+    color: var(--green);
+  }
+  .callout-title {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 2mm;
+  }
+
+  .name-box {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 2mm 5mm;
+    margin: 2mm 2mm 2mm 0;
+    font-family: 'Amiri', serif;
+    font-size: 12pt;
+    border-radius: 2px;
+  }
+  .name-box .arabic-name {
+    font-size: 14pt;
+    display: block;
+    text-align: center;
+  }
+  .name-box .translation {
+    font-size: 9pt;
+    display: block;
+    text-align: center;
+    color: rgba(255,255,255,.8);
+  }
+
+  /* ── STORY BOX ── */
+  .story-box {
+    border: 2px solid var(--green);
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    background: #f0f7f3;
+    border-radius: 3px;
+    position: relative;
+  }
+  .story-box::before {
+    content: '📖 Story';
+    position: absolute;
+    top: -4mm; left: 4mm;
+    background: var(--green);
+    color: white;
+    font-size: 9pt;
+    padding: 0.5mm 3mm;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .story-box p { font-size: 10.5pt; margin-top: 3mm; }
+
+  /* ── IMAGE PLACEHOLDER ── */
+  .img-placeholder {
+    width: 100%;
+    min-height: 35mm;
+    background: linear-gradient(135deg, #e8f5ee 0%, #d4eadb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed var(--green);
+    margin: 4mm 0;
+    border-radius: 2px;
+    color: var(--green);
+    font-style: italic;
+    font-size: 10pt;
+    text-align: center;
+    padding: 3mm;
+  }
+  .img-placeholder.half { min-height: 40mm; width: 48%; display: inline-flex; }
+
+  /* ── FACT BOX ── */
+  .fact-box {
+    background: var(--green);
+    color: white;
+    padding: 3mm 5mm;
+    margin: 4mm 0;
+    border-radius: 2px;
+    font-size: 10.5pt;
+  }
+  .fact-box strong { color: var(--gold); }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: flex; gap: 5mm; margin: 3mm 0; }
+  .two-col > * { flex: 1; }
+
+  /* ── PILLAR TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0;
+    font-size: 10.5pt;
+  }
+  th {
+    background: var(--green);
+    color: white;
+    padding: 2mm 4mm;
+    text-align: left;
+    font-family: 'Amiri', serif;
+    font-size: 11pt;
+  }
+  td {
+    padding: 2mm 4mm;
+    border-bottom: 1px solid #e0d6b8;
+  }
+  tr:nth-child(even) td { background: var(--light-green); }
+  tr:nth-child(odd) td { background: #fffdf3; }
+
+  /* ── QUESTIONS SECTION ── */
+  .questions-section {
+    margin-top: 8mm;
+    border-top: 3px solid var(--gold);
+    padding-top: 5mm;
+  }
+  .questions-title {
+    font-family: 'Amiri', serif;
+    font-size: 15pt;
+    color: var(--green);
+    margin-bottom: 4mm;
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+  .questions-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .question {
+    margin-bottom: 5mm;
+    padding: 3mm 4mm;
+    border-left: 3px solid var(--border);
+    background: #fffdf3;
+    font-size: 11pt;
+  }
+  .question .q-num {
+    font-weight: 700;
+    color: var(--green);
+    font-family: 'Amiri', serif;
+    font-size: 12pt;
+  }
+  .question .q-type {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-left: 2mm;
+  }
+  .answer-lines {
+    margin-top: 2mm;
+    border-bottom: 1px solid #bbb;
+    height: 7mm;
+  }
+  .answer-lines + .answer-lines { margin-top: 2mm; }
+
+  .mc-option {
+    margin: 1.5mm 0 0 4mm;
+    display: flex;
+    gap: 2mm;
+    align-items: flex-start;
+    font-size: 10.5pt;
+  }
+  .mc-bubble {
+    width: 4mm; height: 4mm;
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1mm;
+  }
+
+  /* ── CONNECT THE TERMS ── */
+  .connect-grid {
+    display: flex;
+    justify-content: space-between;
+    margin: 3mm 0;
+    font-size: 10.5pt;
+  }
+  .connect-col { width: 45%; }
+  .connect-item {
+    background: var(--light-green);
+    border: 1px solid var(--green);
+    padding: 1.5mm 3mm;
+    margin-bottom: 2mm;
+    border-radius: 2px;
+  }
+  .connect-line { color: #aaa; font-size: 16pt; display: flex; align-items: center; }
+
+  /* ── TRUE / FALSE ── */
+  .tf-row { display: flex; gap: 3mm; align-items: center; margin: 2mm 0 2mm 4mm; font-size: 10.5pt; }
+  .tf-box { border: 1.5px solid var(--green); padding: 0.5mm 3mm; border-radius: 2px; font-size: 9pt; font-weight: 700; color: var(--green); }
+
+  /* ── PAGE NUMBER FOOTER ── */
+  .page-footer {
+    position: absolute;
+    bottom: 10mm;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9pt;
+    color: #888;
+    letter-spacing: 1px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  COVER PAGE                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="arabic-basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="geo-band"></div>
+  <div class="star-row">✦ ✦ ✦</div>
+  <h1>Islamic Studies</h1>
+  <div class="subtitle">A Complete Curriculum Textbook</div>
+  <div class="grade-tag">Grade Three</div>
+  <div class="domains">
+    <span class="domain-chip">Eman</span>
+    <span class="domain-chip">Fiqh</span>
+    <span class="domain-chip">Adab &amp; Akhlaq</span>
+    <span class="domain-chip">Sirah &amp; Stories</span>
+  </div>
+  <div class="geo-band" style="margin-top:10mm;"></div>
+  <p style="color:rgba(255,255,255,.6);font-size:9pt;margin-top:4mm;">All praise is due to Allah, the Lord of all the worlds</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  TABLE OF CONTENTS                                 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="lesson-header" style="background:var(--gold)">
+    <div class="lesson-number">Contents</div>
+    <h3>Table of Contents</h3>
+  </div>
+
+  <div class="toc-domain">
+    <div class="toc-domain-title">✦ Domain 1 — Eman (Faith)</div>
+    <div class="toc-entry"><span>L1 — Why Did Allah Create Us?</span><span class="toc-page">4</span></div>
+    <div class="toc-entry"><span>L2 — Islam: The True Religion</span><span class="toc-page">6</span></div>
+    <div class="toc-entry"><span>L3 — I Am a Mu'min: I Believe in Allah</span><span class="toc-page">8</span></div>
+    <div class="toc-entry"><span>L6 — Allah: Al-Qarib &amp; Al-Mujib</span><span class="toc-page">10</span></div>
+    <div class="toc-entry"><span>L7 — Allah: Al-Wahhab</span><span class="toc-page">12</span></div>
+    <div class="toc-entry"><span>L8 — Allah: As-Sami' &amp; Al-Basir</span><span class="toc-page">14</span></div>
+    <div class="toc-entry"><span>L9 — Allah: Ash-Shafi</span><span class="toc-page">16</span></div>
+    <div class="toc-entry"><span>L10 — I Believe in Angels</span><span class="toc-page">18</span></div>
+    <div class="toc-entry"><span>L11 — Angels by My Side</span><span class="toc-page">20</span></div>
+    <div class="toc-entry"><span>L12 — I Believe in Allah's Books &amp; Messengers</span><span class="toc-page">22</span></div>
+    <div class="toc-entry"><span>L14 — I Love My Prophet ﷺ</span><span class="toc-page">24</span></div>
+    <div class="toc-entry"><span>L16 — I Believe in the Last Day</span><span class="toc-page">26</span></div>
+    <div class="toc-entry"><span>L17 — Jannah: The Best Life</span><span class="toc-page">28</span></div>
+    <div class="toc-entry"><span>L20 — I Believe in Al-Qadar</span><span class="toc-page">30</span></div>
+  </div>
+
+  <div class="toc-domain">
+    <div class="toc-domain-title">✦ Domain 2 — Fiqh (Islamic Practice)</div>
+    <div class="toc-entry"><span>L1 — The 5 Pillars of Islam</span><span class="toc-page">33</span></div>
+    <div class="toc-entry"><span>L2 — I Love Salah</span><span class="toc-page">35</span></div>
+    <div class="toc-entry"><span>L4 — Conditions Before Salah</span><span class="toc-page">37</span></div>
+    <div class="toc-entry"><span>L5 — Perfecting Wudu</span><span class="toc-page">39</span></div>
+    <div class="toc-entry"><span>L6 — The Virtues of Wudu</span><span class="toc-page">41</span></div>
+    <div class="toc-entry"><span>L8 — Tayammum (Dry Ablution)</span><span class="toc-page">43</span></div>
+    <div class="toc-entry"><span>L9 — Covering My Body – In and Out of Salah</span><span class="toc-page">45</span></div>
+    <div class="toc-entry"><span>L10 — Adhan: The Call to Salah</span><span class="toc-page">47</span></div>
+    <div class="toc-entry"><span>L11 — Where Should I Pray Salah?</span><span class="toc-page">49</span></div>
+    <div class="toc-entry"><span>L12 — How Do I Pray Salah?</span><span class="toc-page">51</span></div>
+    <div class="toc-entry"><span>L13 — The Fara'id of Salah</span><span class="toc-page">53</span></div>
+    <div class="toc-entry"><span>L14 — Number of Rak'ahs in Salah</span><span class="toc-page">55</span></div>
+    <div class="toc-entry"><span>L15 — Breakers of Salah</span><span class="toc-page">57</span></div>
+    <div class="toc-entry"><span>L16–18 — Fasting in Ramadan</span><span class="toc-page">59</span></div>
+    <div class="toc-entry"><span>L19 — Laylat al-Qadr &amp; The Qur'an</span><span class="toc-page">62</span></div>
+    <div class="toc-entry"><span>L20 — Eid: The Day of Happiness</span><span class="toc-page">64</span></div>
+    <div class="toc-entry"><span>L22–23 — Zakah &amp; Sadaqah</span><span class="toc-page">66</span></div>
+    <div class="toc-entry"><span>L24–25 — Hajj: In the Footsteps of the Prophets</span><span class="toc-page">68</span></div>
+  </div>
+
+  <div class="toc-domain">
+    <div class="toc-domain-title">✦ Domain 3 — Adab &amp; Akhlaq (Manners &amp; Character)</div>
+    <div class="toc-entry"><span>My Prophet Had the Best Character</span><span class="toc-page">72</span></div>
+    <div class="toc-entry"><span>My Prophet Was Trustworthy</span><span class="toc-page">74</span></div>
+    <div class="toc-entry"><span>My Prophet Was Very Merciful</span><span class="toc-page">76</span></div>
+    <div class="toc-entry"><span>My Prophet Was Grateful</span><span class="toc-page">78</span></div>
+    <div class="toc-entry"><span>My Prophet Loved Sadaqah</span><span class="toc-page">80</span></div>
+    <div class="toc-entry"><span>My Prophet Taught Me to Respect Elders</span><span class="toc-page">82</span></div>
+    <div class="toc-entry"><span>My Prophet Was the Best Neighbour</span><span class="toc-page">84</span></div>
+    <div class="toc-entry"><span>My Prophet Was Mindful of His Tongue</span><span class="toc-page">86</span></div>
+    <div class="toc-entry"><span>My Prophet Did Not Backbite</span><span class="toc-page">88</span></div>
+    <div class="toc-entry"><span>My Prophet Never Bullied Others</span><span class="toc-page">90</span></div>
+    <div class="toc-entry"><span>My Prophet Taught Us to Never Steal</span><span class="toc-page">92</span></div>
+    <div class="toc-entry"><span>My Prophet Taught Me to Manage My Anger</span><span class="toc-page">94</span></div>
+    <div class="toc-entry"><span>My Prophet Loved to Remember Allah</span><span class="toc-page">96</span></div>
+    <div class="toc-entry"><span>My Prophet Loved to Make Du'a</span><span class="toc-page">98</span></div>
+    <div class="toc-entry"><span>My Prophet Did Dhikr Every Morning</span><span class="toc-page">100</span></div>
+  </div>
+
+  <div class="toc-domain">
+    <div class="toc-domain-title">✦ Domain 4 — Sirah &amp; Stories</div>
+    <div class="toc-entry"><span>L5 — Ibrahim Breaks the Idols</span><span class="toc-page">103</span></div>
+    <div class="toc-entry"><span>L6 — Ibrahim Searches for the Truth</span><span class="toc-page">105</span></div>
+    <div class="toc-entry"><span>L7 — Ibrahim Moves His Family to Makkah</span><span class="toc-page">107</span></div>
+    <div class="toc-entry"><span>L8 — Ibrahim &amp; Isma'il Obey Allah</span><span class="toc-page">109</span></div>
+    <div class="toc-entry"><span>L9 — Ibrahim &amp; Isma'il Build the Ka'bah</span><span class="toc-page">111</span></div>
+    <div class="toc-entry"><span>L10 — Ishaq Is Born</span><span class="toc-page">113</span></div>
+    <div class="toc-entry"><span>L14 — 'Isa Amazes Everyone</span><span class="toc-page">115</span></div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Table of Contents</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  DOMAIN 1 DIVIDER — EMAN                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="domain-divider">
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div style="font-family:'Amiri',serif;font-size:22pt;color:var(--gold);margin-bottom:2mm;">الإيمان</div>
+    <h2>Domain One<br>Eman</h2>
+    <div class="domain-tagline">"Faith is to believe in Allah, His angels, His books, His messengers, the Last Day, and to believe in divine decree — the good and the bad of it."<br><em style="font-size:10pt;">— Hadith of Jibril</em></div>
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div class="img-placeholder" style="height:50mm;border-style:solid;background:linear-gradient(135deg,#e8f5ee,#c8e6d4);">
+      ☪ Geometric Islamic star pattern representing the light of faith
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── EMAN L1 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 1</div>
+    <h3>Why Did Allah Create Us?</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+
+  <div class="lesson-objectives">
+    <strong>By the end of this lesson I will be able to:</strong>
+    <ul>
+      <li>Explain the purpose of life according to Islam</li>
+      <li>Define the word ʿibādah (worship)</li>
+      <li>Describe the two paths people can choose in life</li>
+    </ul>
+  </div>
+
+  <div class="callout quran">
+    <div class="callout-title">Qur'an — Surah Adh-Dhariyat 51:56</div>
+    <span class="arabic">وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ</span>
+    <em>"And I did not create jinn and humans except to worship Me."</em>
+  </div>
+
+  <h4>The Purpose of Life</h4>
+  <p>Have you ever wondered: <strong>Why am I here?</strong> This is one of the most important questions anyone can ask. Allah, our Creator, has given us a clear and beautiful answer in the Qur'an: <em>He created us to worship Him.</em></p>
+  <p>This means our life has a purpose — it is not random. We are here to know Allah, love Him, and obey Him. Everything we do — eating, sleeping, going to school, helping our parents — can become worship if we do it for the sake of Allah.</p>
+
+  <h4>What Is ʿIbādah (Worship)?</h4>
+  <p>Many people think worship only means salah (prayer) or reading Qur'an. But in Islam, <strong>ʿibādah is much bigger than that!</strong> Worship includes every action we do that pleases Allah — speaking kindly, being honest, helping a friend, and even smiling.</p>
+  <ul>
+    <li>Praying salah ✔</li>
+    <li>Fasting in Ramadan ✔</li>
+    <li>Helping your mum with chores ✔</li>
+    <li>Being honest when no one is watching ✔</li>
+    <li>Saying <em>Bismillah</em> before eating ✔</li>
+  </ul>
+
+  <h4>Two Paths in Life</h4>
+  <p>Allah has given us two choices: a path that leads to <strong>true happiness</strong> (by worshipping Him), or a path that leads to <strong>misery</strong> (by ignoring Him and chasing the world). The path of worship leads to peace in this life and the greatest reward in the next life — Jannah!</p>
+
+  <div class="fact-box">
+    <strong>Did You Know?</strong> The word "worship" in Arabic — ʿibādah — comes from the word for a servant (ʿabd). A true servant of Allah does everything to please his Master. That is the highest honour a person can have!
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+
+    <div class="question">
+      <span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>According to Surah Adh-Dhariyat, why did Allah create humans and jinn?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Which of the following is an example of ʿibādah?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Only praying salah five times a day</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Any good action done to please Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Going to school every day</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Playing football with friends</div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">3.</span><span class="q-type">True / False</span>
+      <p>Read each sentence. Circle <strong>True</strong> or <strong>False</strong>.</p>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Our life has no purpose — things just happen randomly.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Helping your parents can be a form of worship.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The path of worship leads to true happiness in this life and Jannah.</div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Name <strong>three</strong> actions from your daily life that can become ʿibādah.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>In your own words, what is the difference between the two paths in life? Which path do you choose and why?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 1</div>
+</div>
+
+<!-- ─────────────────────── EMAN L2 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 2</div>
+    <h3>Islam: The True Religion</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+
+  <div class="lesson-objectives">
+    <strong>By the end of this lesson I will be able to:</strong>
+    <ul>
+      <li>Give the literal meaning of the word "Islam"</li>
+      <li>Identify the Arabic root letters of Islam and related words</li>
+      <li>Explain why Islam is the only true religion</li>
+    </ul>
+  </div>
+
+  <h4>What Does "Islam" Mean?</h4>
+  <p>The word <strong>Islam</strong> comes from three Arabic root letters: <strong>س – ل – م</strong> (Seen, Lam, Meem). From these same letters come many beautiful related words:</p>
+
+  <table>
+    <tr><th>Arabic Word</th><th>Meaning</th></tr>
+    <tr><td><strong>Islam</strong> — الإسلام</td><td>Submission to Allah</td></tr>
+    <tr><td><strong>Salaam</strong> — السلام</td><td>Peace</td></tr>
+    <tr><td><strong>Salam</strong> (greeting)</td><td>Wishing peace on others</td></tr>
+    <tr><td><strong>Muslim</strong> — مسلم</td><td>One who submits to Allah</td></tr>
+    <tr><td><strong>Tasleem</strong></td><td>Complete surrender to Allah</td></tr>
+  </table>
+
+  <p>So when we say we are Muslims, we are saying: <em>"I submit myself completely to Allah, and I find peace in that submission."</em> How beautiful!</p>
+
+  <h4>The History of Previous Religions</h4>
+  <p>Allah sent many prophets to guide humanity — starting from Prophet Adam ﷺ all the way to Prophet Muhammad ﷺ. Each prophet brought the same core message: <em>worship Allah alone.</em></p>
+  <p>Allah also sent four main revealed books: the <strong>Tawrah</strong> (Torah) to Prophet Musa, the <strong>Zabur</strong> (Psalms) to Prophet Dawud, the <strong>Injil</strong> (Gospel) to Prophet ʿIsa, and the <strong>Qur'an</strong> to Prophet Muhammad ﷺ. The earlier books were changed and lost over time — but the Qur'an remains perfectly preserved.</p>
+
+  <div class="callout quran">
+    <div class="callout-title">The Greatest Blessing — Qur'an 5:3</div>
+    <em>"This day I have perfected for you your religion and completed My favour upon you, and I have approved for you Islam as religion."</em>
+  </div>
+
+  <h4>Why Is Islam the Greatest Blessing?</h4>
+  <p>Islam is the <strong>complete and final message</strong> from Allah. It gives us guidance for every part of life — how to pray, how to treat people, how to eat, how to sleep. It is the only religion that Allah accepts because it is the only one preserved in its original form.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+
+    <div class="question">
+      <span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>The word Islam comes from the Arabic root letters _____, _____, and _____. It means __________________ to Allah.</p>
+    </div>
+
+    <div class="question">
+      <span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <p>Draw a line to match each word to its correct meaning.</p>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Islam</div>
+          <div class="connect-item">Muslim</div>
+          <div class="connect-item">Salaam</div>
+          <div class="connect-item">Tasleem</div>
+        </div>
+        <div class="connect-line">·····</div>
+        <div class="connect-col">
+          <div class="connect-item">Complete surrender to Allah</div>
+          <div class="connect-item">One who submits to Allah</div>
+          <div class="connect-item">Peace</div>
+          <div class="connect-item">Submission to Allah</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>Which book was revealed to Prophet Musa ﷺ?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The Qur'an</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The Injil</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The Tawrah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The Zabur</div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Why is the Qur'an special compared to the other holy books?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>What does Qur'an 5:3 tell us about Islam? Why is this verse so important?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 2</div>
+</div>
+
+<!-- ─────────────────────── EMAN L3 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 3</div>
+    <h3>I Am a Mu'min: I Believe in Allah</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+
+  <div class="lesson-objectives">
+    <strong>By the end of this lesson I will be able to:</strong>
+    <ul>
+      <li>Define iman (faith) and explain what it means to be a Mu'min</li>
+      <li>List the 6 Pillars of Iman</li>
+      <li>Explain how to strengthen my faith</li>
+    </ul>
+  </div>
+
+  <h4>What Is Iman?</h4>
+  <p><strong>Iman</strong> (إيمان) means firm belief — belief that is deep in the heart, shown on the tongue, and acted on in daily life. A person who has iman is called a <strong>Mu'min</strong> (a believer). Iman is not just a feeling — it is a complete way of living.</p>
+
+  <h4>The 6 Pillars of Iman</h4>
+  <table>
+    <tr><th>#</th><th>Pillar</th><th>What It Means</th></tr>
+    <tr><td>1</td><td>Belief in <strong>Allah</strong></td><td>He is One, with no partners</td></tr>
+    <tr><td>2</td><td>Belief in <strong>His Angels</strong></td><td>Created from light, they obey Allah</td></tr>
+    <tr><td>3</td><td>Belief in <strong>His Books</strong></td><td>Tawrah, Injil, Zabur, Qur'an</td></tr>
+    <tr><td>4</td><td>Belief in <strong>His Messengers</strong></td><td>From Adam to Muhammad ﷺ</td></tr>
+    <tr><td>5</td><td>Belief in <strong>the Last Day</strong></td><td>Death, resurrection, Jannah, and Jahannam</td></tr>
+    <tr><td>6</td><td>Belief in <strong>Al-Qadar</strong></td><td>Allah's divine decree — He knows all</td></tr>
+  </table>
+
+  <h4>The Most Important Pillar: Belief in Allah</h4>
+  <p>The most important of all pillars is belief in <strong>Allah</strong>. Allah is One — He has no partners, no children, and nothing is like Him. He is the Creator of the entire universe.</p>
+
+  <h4>How to Strengthen Iman</h4>
+  <p>Iman can grow stronger or weaker. Here are two powerful ways to increase it:</p>
+  <ul>
+    <li><strong>Learn Allah's Beautiful Names:</strong> When you know names like Al-Rahman (The Most Merciful) or Al-Qawi (The All-Powerful), your love for Allah grows.</li>
+    <li><strong>Reflect on Allah's Creation:</strong> Look at the sky, the mountains, the ocean, and the tiny ant. Everything points to Allah's greatness!</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+
+    <div class="question">
+      <span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is the meaning of <em>iman</em>? What is a person called who has iman?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">2.</span><span class="q-type">List</span>
+      <p>List all 6 Pillars of Iman:</p>
+      <ol style="margin-left:6mm;font-size:11pt;">
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      <span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>Which is the most important Pillar of Iman?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Belief in the Last Day</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Belief in Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Belief in Angels</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Belief in Al-Qadar</div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Give <strong>two ways</strong> a person can strengthen their iman.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+
+    <div class="question">
+      <span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>Look outside or think about something in nature. What does it tell you about Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 3</div>
+</div>
+
+<!-- ─────────────────────── EMAN L6 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 6</div>
+    <h3>Allah: Al-Qarib &amp; Al-Mujib</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives">
+    <strong>By the end of this lesson I will be able to:</strong>
+    <ul>
+      <li>Explain the meanings of Al-Qarib and Al-Mujib</li>
+      <li>Understand the power of du'a and why we make it</li>
+      <li>Retell the story of Prophet Zakariyya's du'a</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="name-box" style="display:block;margin-bottom:3mm;">
+      <span class="arabic-name">الْقَرِيب</span>
+      <span class="translation">Al-Qarib — The Ever Near</span>
+    </div>
+    <div class="name-box" style="display:block;margin-bottom:3mm;">
+      <span class="arabic-name">الْمُجِيب</span>
+      <span class="translation">Al-Mujib — The Responder</span>
+    </div>
+  </div>
+
+  <h4>Al-Qarib: Allah Is Near</h4>
+  <p>Allah is <strong>Al-Qarib</strong> — He is closer to us than we could ever imagine. He knows every thought in our minds and every feeling in our hearts. You never need to shout when you speak to Allah — He is already listening.</p>
+
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 2:186</div>
+    <em>"And when My servants ask you about Me — I am indeed near. I respond to the call of the one who calls, whenever they call upon Me."</em>
+  </div>
+
+  <h4>Al-Mujib: Allah Always Responds</h4>
+  <p>Allah is <strong>Al-Mujib</strong> — He always answers our du'as. He may give us exactly what we ask for, give us something better, or protect us from something harmful. Whatever Allah decides is always best for us.</p>
+
+  <div class="story-box">
+    <p><strong>Prophet Zakariyya ﷺ</strong> was a very old man. He and his wife had no children, and he longed for a son who would carry on his work. With complete trust in Allah, he called out: <em>"O my Lord! My bones have grown weak and my hair has turned white, but I have never been disappointed in my du'a to You."</em> Allah, Al-Mujib, answered his prayer — and gave him a son named Yahya ﷺ, even in their old age. Nothing is impossible for Allah!</p>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Al-Qarib means ___________________. Al-Mujib means ___________________.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What does Qur'an 2:186 tell us about how Allah responds to our du'a?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>When we make du'a to Allah, what might He do?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Always give exactly what we asked for</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Give what we asked, something better, or protect us from harm</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Ignore our du'a</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only answer if we are perfect Muslims</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What did Prophet Zakariyya ask Allah for? What was the result?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>How does knowing that Allah is Al-Qarib (Ever Near) change the way you feel when you make du'a?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 6</div>
+</div>
+
+<!-- ─────────────────────── EMAN L7 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 7</div>
+    <h3>Allah: Al-Wahhab</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain the meaning of Al-Wahhab</li>
+      <li>Recognise Allah's gifts in my daily life</li>
+      <li>Retell the story of Prophet Sulayman's du'a</li></ul>
+  </div>
+
+  <div class="name-box" style="display:block;max-width:80mm;margin:0 auto 5mm;">
+    <span class="arabic-name">الْوَهَّاب</span>
+    <span class="translation">Al-Wahhab — The Ever-Giving</span>
+  </div>
+
+  <h4>Allah's Endless Giving</h4>
+  <p><strong>Al-Wahhab</strong> means The Ever-Giving — Allah gives freely, without limit, and without expecting anything in return. He gives to everyone: the believer and the disbeliever, the rich and the poor. Every breath we take, every meal we eat, every moment of sight or hearing — all of it is a gift from Al-Wahhab.</p>
+
+  <div class="callout">
+    <div class="callout-title">Think About It</div>
+    Can you count every heartbeat Allah has given you? Every sip of water? Allah's giving has no end. As He says in the Qur'an: <em>"If you tried to count Allah's blessings, you could never count them."</em> (14:34)
+  </div>
+
+  <h4>How to Worship Allah with This Name</h4>
+  <ul>
+    <li>Say <strong>Alhamdulillah</strong> (All praise to Allah) when you receive something good</li>
+    <li>Ask Allah for everything you need — He loves to give!</li>
+    <li>Share your blessings with others</li>
+    <li>Never feel too proud to ask Allah for help</li>
+  </ul>
+
+  <div class="story-box">
+    <p><strong>Prophet Sulayman ﷺ</strong> was one of the greatest kings who ever lived — yet he never forgot that all his power came from Allah. He made a special du'a: <em>"O my Lord! Forgive me and grant me a kingdom that no one after me will have. Indeed, You are The Ever-Giving."</em> Allah granted him a kingdom like no other — control over the wind, the jinn, and all creatures. Yet Sulayman ﷺ remained humble, always thanking Al-Wahhab.</p>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Al-Wahhab means ___________________. This name tells us that Allah gives ______________ without limit.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>List <strong>five gifts</strong> Allah has given you today.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>What did Prophet Sulayman ask Allah for? What shows us he was grateful even after receiving it?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Multiple Choice</span>
+      <p>Allah gives His blessings to:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Only believers</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only rich people</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Everyone — believer and disbeliever</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only prophets</div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>Write one du'a you would like to make to Allah Al-Wahhab.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 7</div>
+</div>
+
+<!-- ─────────────────────── EMAN L8 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 8</div>
+    <h3>Allah: As-Sami' &amp; Al-Basir</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define As-Sami' and Al-Basir</li>
+      <li>Explain how these Names shape my behaviour</li>
+      <li>Apply lessons from the "Sweet Challenge" story</li></ul>
+  </div>
+
+  <div class="two-col">
+    <div class="name-box" style="display:block;">
+      <span class="arabic-name">السَّمِيع</span>
+      <span class="translation">As-Sami' — The All-Hearing</span>
+    </div>
+    <div class="name-box" style="display:block;">
+      <span class="arabic-name">الْبَصِير</span>
+      <span class="translation">Al-Basir — The All-Seeing</span>
+    </div>
+  </div>
+
+  <h4>Allah Hears and Sees Everything</h4>
+  <p>Allah is <strong>As-Sami'</strong> — He hears every sound in the universe, from the buzzing of a tiny bee to the quietest whisper of a heart. Nothing escapes His hearing. Allah is also <strong>Al-Basir</strong> — He sees everything, even in the deepest darkness, even what is hidden inside your heart.</p>
+
+  <h4>How These Names Shape Our Behaviour</h4>
+  <ul>
+    <li>When no one is watching, remember: <strong>Allah is Al-Basir.</strong></li>
+    <li>Before you say something unkind, remember: <strong>Allah is As-Sami'.</strong></li>
+    <li>These Names help us behave our best — not because others see us, but because Allah always does.</li>
+  </ul>
+
+  <div class="story-box">
+    <p><strong>The Sweet Challenge:</strong> One day, a boy named Qasim was at a sweet shop. The shopkeeper turned away for a moment. Qasim's friend whispered, "Go on — take a sweet! No one will see!" Qasim paused, smiled, and said, "Someone is always watching." He paid for his sweet. His friend asked, "Who saw you?" Qasim replied, "Allah — As-Sami' and Al-Basir." He walked home feeling proud of himself.</p>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>As-Sami' means ___________________. Al-Basir means ___________________.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Why did Qasim not take the sweet without paying? What did he mean when he said "someone is always watching"?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Allah only sees things in the light.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> We should behave well even when no one is watching us.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Allah can hear the quietest whisper of your heart.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Give <strong>two examples</strong> of situations where remembering As-Sami' or Al-Basir would help you make the right choice.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>How do these Names make your relationship with Allah feel more personal?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 8</div>
+</div>
+
+<!-- ─────────────────────── EMAN L9 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 9</div>
+    <h3>Allah: Ash-Shafi</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain the meaning of Ash-Shafi</li>
+      <li>Understand the difference between physical and spiritual illness</li>
+      <li>Know how to worship Allah through this Name</li></ul>
+  </div>
+  <div class="name-box" style="display:block;max-width:80mm;margin:0 auto 5mm;">
+    <span class="arabic-name">الشَّافِي</span>
+    <span class="translation">Ash-Shafi — The Healer</span>
+  </div>
+  <h4>Allah Is the True Healer</h4>
+  <p>When we are sick, we go to the doctor. But who gives the doctor the ability to heal? Allah — <strong>Ash-Shafi</strong>. The Prophet Ibrahim ﷺ said: <em>"And when I am ill, He heals me."</em> (Qur'an 26:80). All healing comes from Allah alone.</p>
+  <h4>Two Kinds of Illness</h4>
+  <table>
+    <tr><th>Physical Illness</th><th>Spiritual Illness</th></tr>
+    <tr><td>Affects the body — fever, pain, sickness</td><td>Affects the heart — jealousy, arrogance, hatred</td></tr>
+    <tr><td>Treated with medicine and du'a</td><td>Treated with Qur'an, dhikr, and good deeds</td></tr>
+  </table>
+  <h4>How to Worship Allah Ash-Shafi</h4>
+  <ul>
+    <li>Make du'a asking Allah for healing (for yourself and others)</li>
+    <li>Take medicine — it is a sunnah to use the means Allah provided</li>
+    <li>Recite Qur'an — it is a healing for the heart</li>
+    <li>Recite: <em>Allāhumma Rabb an-nāsi, adhhib al-ba'sa, washfi — O Allah, Lord of mankind, remove the difficulty and heal."</em></li>
+  </ul>
+  <div class="story-box">
+    <p>A group of Companions were travelling when a man in a nearby tribe was stung by a scorpion. The tribe's chief asked if anyone could recite Qur'an to help. A Companion recited <strong>Surah Al-Fatihah</strong> over him and he was healed. When they told the Prophet ﷺ, he smiled and said: <em>"How did you know it was a ruqyah (healing recitation)?"</em> The Qur'an is indeed a healing — Ash-Shafi is Allah.</p>
+  </div>
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Ash-Shafi means ___________________. All healing comes from _______________ alone.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Physical illness</div>
+          <div class="connect-item">Spiritual illness</div>
+        </div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Jealousy, arrogance — healed by Qur'an &amp; dhikr</div>
+          <div class="connect-item">Fever, pain — treated with medicine &amp; du'a</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What did the Companion use to heal the man stung by a scorpion?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Medicine from the market</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Surah Al-Fatihah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Zamzam water</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Honey</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Name <strong>three ways</strong> to worship Allah Ash-Shafi when you or a loved one is unwell.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>If a friend says "I only trust the doctor to heal me, not du'a," how would you respond using what you learned today?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 9</div>
+</div>
+
+<!-- ─────────────────────── EMAN L10 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 10</div>
+    <h3>I Believe in Angels</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe the nature and qualities of angels</li>
+      <li>Name the four main angels and their roles</li>
+      <li>Retell the story of Prophet Musa and the Angel of Death</li></ul>
+  </div>
+  <h4>What Are Angels?</h4>
+  <p>Angels are amazing creations of Allah. They are made from <strong>light (nur)</strong>, and unlike humans, they never disobey Allah. They have <strong>wings</strong> — some have two, some three, and some have many more. They do not eat, sleep, or get tired.</p>
+  <div class="fact-box"><strong>Did You Know?</strong> The Prophet ﷺ saw Angel Jibril in his true form — he had <strong>600 wings</strong> that stretched from horizon to horizon!</div>
+
+  <h4>The Four Main Angels</h4>
+  <table>
+    <tr><th>Angel</th><th>Role</th></tr>
+    <tr><td><strong>Jibril ﷺ</strong></td><td>Brought revelation (wahy) to the prophets</td></tr>
+    <tr><td><strong>Mika'il ﷺ</strong></td><td>Controls rain, wind, and provision (rizq)</td></tr>
+    <tr><td><strong>Israfil ﷺ</strong></td><td>Will blow the Trumpet on the Last Day</td></tr>
+    <tr><td><strong>Malakul Mawt ﷺ</strong></td><td>Takes the souls of people when they die</td></tr>
+  </table>
+
+  <div class="story-box">
+    <p>One day, the Angel of Death came to Prophet Musa ﷺ in the form of a man. Musa ﷺ, not knowing who he was, struck the angel — and the angel returned to Allah. Allah asked: "Why did you come to a prophet who did not wish to meet you?" The angel returned and told Musa who he was. Musa then humbly asked for more time to worship Allah. This story teaches us that even the prophets valued every moment of worship with Allah.</p>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What are angels made from? How are they different from humans?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <p>Match each angel to their role.</p>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Jibril</div>
+          <div class="connect-item">Mika'il</div>
+          <div class="connect-item">Israfil</div>
+          <div class="connect-item">Malakul Mawt</div>
+        </div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Takes souls at death</div>
+          <div class="connect-item">Blows the Trumpet</div>
+          <div class="connect-item">Controls rain &amp; provision</div>
+          <div class="connect-item">Brings revelation</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Angels are made from fire.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Jibril brought revelation to the prophets.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> All angels have exactly two wings.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What lesson can we learn from the story of Prophet Musa and the Angel of Death?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 10</div>
+</div>
+
+<!-- ─────────────────────── EMAN L11 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 11</div>
+    <h3>Angels by My Side</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain how angels record our deeds</li>
+      <li>Describe the role of angels as protectors</li>
+      <li>Know Allah's Name Al-Hafiz and what it means</li></ul>
+  </div>
+  <h4>Angels Recording Our Deeds</h4>
+  <p>Right now, as you read this, there are two angels sitting on your shoulders. They are called <strong>the Kiraman Katibin</strong> — the Noble Recorders. The angel on your <strong>right</strong> records your good deeds. The angel on your <strong>left</strong> records your bad deeds. Every single action is written down.</p>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 50:17–18</div>
+    <em>"When the two receivers receive, seated on the right and on the left — man does not utter a word except that with him is an observer prepared [to record it]."</em>
+  </div>
+  <h4>Angels as Protectors</h4>
+  <p>Allah also sends angels to protect us. These are called <strong>Mu'aqqibat</strong> — guardian angels. They guard us from harm by Allah's permission. Allah's Name <strong>Al-Hafiz</strong> (The Protector) reminds us that our ultimate protector is always Allah Himself, and He uses angels as His instrument of protection.</p>
+
+  <div class="name-box" style="display:block;max-width:80mm;margin:0 auto 4mm;">
+    <span class="arabic-name">الْحَفِيظ</span>
+    <span class="translation">Al-Hafiz — The Protector</span>
+  </div>
+
+  <div class="story-box">
+    <p>At the <strong>Battle of Uhud</strong>, the Prophet ﷺ was in great danger. Angel Jibril and Angel Mika'il stood on either side of him, guarding him from the enemy. The Companions witnessed that two men dressed in white were protecting the Prophet ﷺ. This showed the Companions that Allah never leaves His beloved Prophet ﷺ alone.</p>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What are the Kiraman Katibin? What does each one record?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Which angel records your good deeds?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The angel on the left</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The angel on the right</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Jibril</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Israfil</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>What does the Name Al-Hafiz tell us about Allah's care for us?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Only good deeds are recorded by the angels.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Jibril and Mika'il protected the Prophet at Uhud.</div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>Knowing that angels are recording your deeds right now, what is one thing you will try to do more of today?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 11</div>
+</div>
+
+<!-- ─────────────────────── EMAN L12 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 12</div>
+    <h3>I Believe in Allah's Books &amp; Messengers</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain why Allah sent Prophets and Messengers</li>
+      <li>Name the four revealed Books and who they were sent to</li>
+      <li>Explain why the Qur'an is unique</li></ul>
+  </div>
+  <h4>Why Did Allah Send Prophets?</h4>
+  <p>Human beings needed guidance to live well. Without guidance, people make mistakes and can go far astray. So Allah, out of His mercy, sent <strong>Prophets and Messengers</strong> to teach people how to worship Allah alone, how to treat each other, and how to live a good life. This is Allah's greatest act of love for humanity.</p>
+
+  <h4>The Miracles of the Prophets</h4>
+  <table>
+    <tr><th>Prophet</th><th>Miracle</th></tr>
+    <tr><td>Musa ﷺ</td><td>Split the sea; staff became a snake</td></tr>
+    <tr><td>Ibrahim ﷺ</td><td>Fire became cool and safe for him</td></tr>
+    <tr><td>'Isa ﷺ</td><td>Healed the sick; gave life to birds from clay</td></tr>
+    <tr><td>Muhammad ﷺ</td><td>The Qur'an; splitting of the moon; the Isra and Mi'raj</td></tr>
+  </table>
+
+  <h4>The Four Revealed Books</h4>
+  <table>
+    <tr><th>Book</th><th>Sent To</th><th>Status Today</th></tr>
+    <tr><td><strong>Tawrah</strong></td><td>Prophet Musa ﷺ</td><td>Changed over time</td></tr>
+    <tr><td><strong>Zabur</strong></td><td>Prophet Dawud ﷺ</td><td>Changed over time</td></tr>
+    <tr><td><strong>Injil</strong></td><td>Prophet 'Isa ﷺ</td><td>Changed over time</td></tr>
+    <tr><td><strong>Qur'an</strong></td><td>Prophet Muhammad ﷺ</td><td>Perfectly preserved — forever</td></tr>
+  </table>
+
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 15:9</div>
+    <em>"Indeed, it is We who sent down the Qur'an and indeed, We will be its guardian."</em>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why did Allah send Prophets and Messengers to humanity?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <p>Match each book to the Prophet it was sent to.</p>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Tawrah</div>
+          <div class="connect-item">Zabur</div>
+          <div class="connect-item">Injil</div>
+          <div class="connect-item">Qur'an</div>
+        </div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Prophet 'Isa</div>
+          <div class="connect-item">Prophet Dawud</div>
+          <div class="connect-item">Prophet Muhammad ﷺ</div>
+          <div class="connect-item">Prophet Musa</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What makes the Qur'an unique compared to the other holy books?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> It was the first book ever revealed</div>
+      <div class="mc-option"><div class="mc-bubble"></div> It is perfectly preserved and will never change</div>
+      <div class="mc-option"><div class="mc-bubble"></div> It was revealed in one night</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Name the miracle of Prophet Ibrahim ﷺ. What does this tell us about Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 12</div>
+</div>
+
+<!-- ─────────────────────── EMAN L14 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 14</div>
+    <h3>I Love My Prophet ﷺ</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain why the Prophet ﷺ is a mercy for the whole world</li>
+      <li>Retell the story of the Weeping Tree</li>
+      <li>Describe how the Companions showed love for the Prophet ﷺ</li></ul>
+  </div>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 21:107</div>
+    <em>"And We have not sent you [O Muhammad] except as a mercy to the whole world."</em>
+  </div>
+  <h4>A Mercy to All of Creation</h4>
+  <p>The Prophet Muhammad ﷺ was not just sent to Muslims — he was sent as a mercy to every human being, every animal, and all of creation. His gentleness, his care, and his love extended to everyone he met.</p>
+
+  <h4>How the Companions Loved the Prophet ﷺ</h4>
+  <p>The Companions loved the Prophet ﷺ more than their own lives. They would protect him with their bodies in battle. They would not sleep if he was uncomfortable. They memorised his every word so nothing would be lost. Their love was a love that showed itself in action.</p>
+
+  <div class="story-box">
+    <p><strong>The Weeping Tree:</strong> The Prophet ﷺ used to give his Friday khutbah (sermon) leaning against a palm tree trunk. When a proper pulpit (minbar) was built for him, he moved to speak from it. The entire masjid then heard a sound like the crying of a child — it was the palm tree, weeping because it missed the Prophet ﷺ! The Prophet ﷺ placed his hand on the tree and it became calm. Even trees felt the love of the Prophet ﷺ.</p>
+  </div>
+
+  <h4>Why We Love the Prophet ﷺ</h4>
+  <ul>
+    <li>He brought us the message of Islam</li>
+    <li>He cared deeply for all people, even his enemies</li>
+    <li>He showed us how to pray, fast, and live as Muslims</li>
+    <li>He will intercede for us on the Day of Judgement</li>
+    <li>He is described in the Qur'an as having the most beautiful character</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What does Qur'an 21:107 tell us about the Prophet ﷺ?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Retell the story of the Weeping Tree in your own words.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>The Prophet ﷺ was sent as a mercy to:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Only Muslims</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only Arabs</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The whole world</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Write <strong>two ways</strong> you can show your love for the Prophet ﷺ in your daily life.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 14</div>
+</div>
+
+<!-- ─────────────────────── EMAN L16 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 16</div>
+    <h3>I Believe in the Last Day</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe the events of the Last Day in order</li>
+      <li>Explain what happens when we die</li>
+      <li>Describe the Hawd of the Prophet ﷺ</li></ul>
+  </div>
+  <h4>Life After Death</h4>
+  <p>This life is temporary — like a short journey. After death, we enter a new world. First comes <strong>al-Barzakh</strong> — the period between death and resurrection. Then comes the Last Day, the greatest day in all of existence.</p>
+  <h4>Events of the Last Day</h4>
+  <ol>
+    <li><strong>The Trumpet:</strong> Angel Israfil will blow the Trumpet. Everything in the heavens and earth will die.</li>
+    <li><strong>Second Blow:</strong> Everyone will be brought back to life — <em>resurrection.</em></li>
+    <li><strong>The Gathering:</strong> All of humanity, from Adam ﷺ to the last person, will be gathered.</li>
+    <li><strong>The Account:</strong> Every person will be asked about their deeds.</li>
+    <li><strong>The Scale:</strong> Good deeds and bad deeds will be weighed on the great Mizan (scale).</li>
+    <li><strong>Jannah or Jahannam:</strong> Those with heavy good deeds enter Jannah. Those with heavy bad deeds face Jahannam.</li>
+  </ol>
+  <h4>The Hawd — The Prophet's ﷺ Pond</h4>
+  <p>On the Day of Judgement, the Prophet ﷺ will have a special pond called <strong>al-Hawd al-Kawthar</strong>. Its water is whiter than milk, sweeter than honey, and cooler than ice. Whoever drinks from it will never feel thirsty again. May Allah allow us to drink from it!</p>
+  <div class="fact-box"><strong>Reminder:</strong> Belief in the Last Day is the <strong>5th Pillar of Iman</strong>. It reminds us that this life is short and that our choices today have eternal consequences.</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Ordering</span>
+      <p>Number these events of the Last Day in the correct order (1–4):</p>
+      <div style="margin-left:5mm;font-size:11pt;">
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ All people are gathered together</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Deeds are weighed on the scale</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ The Trumpet is blown (first time)</div>
+        <div style="padding:2mm;">___ Everyone is resurrected</div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Describe the Prophet's ﷺ Hawd. Why is it something to look forward to?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What is al-Barzakh?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The Day of Judgement</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The period between death and resurrection</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A level of Jannah</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How does believing in the Last Day affect the choices you make today?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 16</div>
+</div>
+
+<!-- ─────────────────────── EMAN L17 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 17</div>
+    <h3>Jannah: The Best Life</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe the beautiful gardens and palaces of Jannah</li>
+      <li>Explain what Al-Firdaws is and why it is special</li>
+      <li>Recite the du'a for Al-Firdaws</li></ul>
+  </div>
+  <h4>The Gardens of Jannah</h4>
+  <p>Jannah is beyond anything we can imagine. The Prophet ﷺ said: <em>"Allah has prepared for the righteous what no eye has seen, no ear has heard, and no human heart has ever imagined."</em> Here are some descriptions from the Qur'an and Hadith:</p>
+  <ul>
+    <li>Rivers of pure water, milk, honey, and wine (of a special kind that brings no harm)</li>
+    <li>Trees with fruits that never run out — you pick one and another grows immediately</li>
+    <li>Cool shade and beautiful gardens in full bloom</li>
+    <li>No tiredness, sadness, illness, or death — ever</li>
+    <li>Palaces built from gold, silver, and pearls</li>
+  </ul>
+  <h4>Al-Firdaws — The Highest Paradise</h4>
+  <p><strong>Al-Firdaws</strong> is the highest and most beautiful level of Jannah. Above it is the Throne of Allah (Al-'Arsh). The Prophet ﷺ said: <em>"When you ask Allah, ask Him for Al-Firdaws, for it is the middle and highest of Jannah, and from it flow the rivers of Jannah."</em></p>
+  <div class="callout">
+    <div class="callout-title">Du'a for Al-Firdaws</div>
+    <p style="font-family:'Amiri',serif;font-size:15pt;text-align:right;direction:rtl;color:var(--green);">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْفِرْدَوْسَ الأَعْلَى</p>
+    <em>"O Allah, I ask You for the highest Firdaws." — Recite this du'a every day!</em>
+  </div>
+  <div class="img-placeholder" style="height:40mm;">
+    🌿 Illustration: Lush green gardens with flowing rivers and golden gates — no figures
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Describe Jannah in your own words. Mention at least <strong>three things</strong> that are special about it.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Where is Al-Firdaws in Jannah?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The lowest level</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The middle and highest level, beneath the Throne of Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A garden near the gates of Jannah</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The rivers of Jannah flow from Al-Firdaws.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> In Jannah there is illness and sadness.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Write the du'a for Al-Firdaws and explain what it means.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 17</div>
+</div>
+
+<!-- ─────────────────────── EMAN L20 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Eman · Lesson 20</div>
+    <h3>I Believe in Al-Qadar</h3>
+    <div class="domain-label">Eman</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define Al-Qadar (Divine Decree)</li>
+      <li>Understand the meaning of Allah's Name Al-'Alim</li>
+      <li>Explain the right response when something difficult happens</li></ul>
+  </div>
+  <h4>What Is Al-Qadar?</h4>
+  <p><strong>Al-Qadar</strong> is the sixth and final Pillar of Iman. It means that <strong>Allah has decreed (planned) everything</strong> — past, present, and future. Nothing happens in the universe without Allah's knowledge and will. This includes the good things that happen to us and the difficult things.</p>
+
+  <div class="name-box" style="display:block;max-width:80mm;margin:0 auto 4mm;">
+    <span class="arabic-name">الْعَلِيم</span>
+    <span class="translation">Al-'Alim — The All-Knowing</span>
+  </div>
+
+  <h4>Allah Knows Past, Present, and Future</h4>
+  <p>Allah's Name <strong>Al-'Alim</strong> means He knows everything — every leaf that falls, every raindrop that hits the ground, every thought in every heart. Before you were born, Allah already knew every moment of your life. This is a comforting truth — Allah has a plan for you, and His plan is always good.</p>
+
+  <h4>When Something Difficult Happens</h4>
+  <p>Sometimes things don't go the way we want — we fail a test, fall ill, or lose something we love. A Mu'min's response is:</p>
+  <ul>
+    <li>Say: <strong>إِنَّا للهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</strong> — <em>"Indeed, to Allah we belong and to Allah we return."</em></li>
+    <li>Believe that Allah's plan is better than ours</li>
+    <li>Keep trusting Allah and continue making du'a</li>
+  </ul>
+
+  <div class="callout hadith">
+    <div class="callout-title">Hadith</div>
+    <em>"Wonderful is the affair of the believer — everything that happens to him is good. If something good happens, he gives thanks. If something harmful happens, he is patient. Both are good for him."</em>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is Al-Qadar? Which Pillar of Iman is it?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Al-'Alim means:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The All-Powerful</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The All-Knowing</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The All-Hearing</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Al-Qadar means things happen randomly without Allah's plan.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> A believer should say "Inna lillahi wa inna ilayhi raji'un" when something difficult happens.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>A friend fails their exam and is very upset. Using what you know about Al-Qadar, what would you say to comfort them?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Eman · Lesson 20</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  DOMAIN 2 DIVIDER — FIQH                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="domain-divider">
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div style="font-family:'Amiri',serif;font-size:22pt;color:var(--gold);margin-bottom:2mm;">الفقه</div>
+    <h2>Domain Two<br>Fiqh</h2>
+    <div class="domain-tagline">"Whoever Allah intends good for, He gives understanding of the religion."<br><em style="font-size:10pt;">— Hadith (Bukhari &amp; Muslim)</em></div>
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div class="img-placeholder" style="height:50mm;border-style:solid;">
+      ◈ Geometric star pattern — hands raised in du'a, no figural imagery
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── FIQH L1 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 1</div>
+    <h3>The 5 Pillars of Islam</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Name and define the 5 Pillars of Islam</li>
+      <li>Explain why the Pillars are essential to a Muslim's life</li>
+      <li>Understand the consequences of neglecting them</li></ul>
+  </div>
+
+  <div class="callout hadith">
+    <div class="callout-title">Hadith — Bukhari &amp; Muslim</div>
+    <em>"Islam is built upon five: the testimony of faith, establishing prayer, giving zakah, fasting Ramadan, and performing Hajj for those who are able."</em>
+  </div>
+
+  <h4>The 5 Pillars</h4>
+  <table>
+    <tr><th>#</th><th>Pillar</th><th>Arabic Name</th><th>What It Means</th></tr>
+    <tr><td>1</td><td><strong>Shahadah</strong></td><td>الشهادة</td><td>Declaring there is no god but Allah and Muhammad ﷺ is His Messenger</td></tr>
+    <tr><td>2</td><td><strong>Salah</strong></td><td>الصلاة</td><td>Praying five times daily</td></tr>
+    <tr><td>3</td><td><strong>Zakah</strong></td><td>الزكاة</td><td>Giving a portion of wealth to the poor</td></tr>
+    <tr><td>4</td><td><strong>Sawm</strong></td><td>الصوم</td><td>Fasting in the month of Ramadan</td></tr>
+    <tr><td>5</td><td><strong>Hajj</strong></td><td>الحج</td><td>Pilgrimage to Makkah (for those who can)</td></tr>
+  </table>
+
+  <h4>Why Are the Pillars Important?</h4>
+  <p>Just as a building needs strong pillars to stand, a Muslim's life needs these five acts. They keep us connected to Allah, remind us of our purpose, and bring us close to Jannah. Neglecting them weakens our relationship with Allah.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">List</span>
+      <p>Write the 5 Pillars of Islam in order:</p>
+      <ol style="margin-left:6mm;font-size:11pt;">
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+        <li style="border-bottom:1px solid #ccc;padding:2mm 0;">_______________________</li>
+      </ol>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Which Pillar involves fasting for an entire month?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Zakah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Hajj</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Sawm</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Salah</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>Using the building analogy from the lesson, explain in your own words why the 5 Pillars are important.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Hajj must be performed by every Muslim regardless of ability.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The Shahadah is the first and foundational Pillar of Islam.</div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 1</div>
+</div>
+
+<!-- ─────────────────────── FIQH L2 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 2</div>
+    <h3>I Love Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe salah as a special meeting with Allah</li>
+      <li>Explain how salah is nur (light)</li>
+      <li>Understand how salah can make Allah my best friend</li></ul>
+  </div>
+  <h4>Salah — A Meeting with Allah</h4>
+  <p>Imagine being invited to meet the most important person in the world — the King of Kings! That is what salah is. Five times a day, Allah invites us to turn our hearts and faces towards Him. It is our <strong>private meeting with Allah</strong>. No appointment needed. No waiting room. He is always there, listening.</p>
+  <h4>Salah Is Nur (Light)</h4>
+  <p>The Prophet ﷺ said: <em>"Salah is a light."</em> Just as a light brightens a dark room, salah brightens our hearts and lives. A person who prays regularly feels calmer, happier, and more guided through their day.</p>
+  <div class="callout hadith">
+    <div class="callout-title">Hadith</div>
+    <em>"The first matter the servant will be questioned about on the Day of Resurrection is salah. If it is sound, all his deeds will be sound. And if it is corrupt, all his deeds will be corrupt."</em>
+  </div>
+  <h4>Making Allah Your Best Friend Through Salah</h4>
+  <ul>
+    <li>Pray on time — don't keep Allah waiting</li>
+    <li>Pray with focus (khushu') — think about what you are saying</li>
+    <li>Talk to Allah in du'a after salah — share your feelings</li>
+    <li>Thank Allah at the start and end of every day</li>
+  </ul>
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>In your own words, why is salah described as a "special meeting with Allah"?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>What does the word "nur" mean?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Prayer</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Light</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Peace</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>According to the hadith, what is the first thing a person will be asked about on the Day of Judgement?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>List <strong>two things</strong> you can do to make your salah more meaningful.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 2</div>
+</div>
+
+<!-- ─────────────────────── FIQH L4 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 4</div>
+    <h3>Conditions Before Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define the qiblah and identify its direction</li>
+      <li>Name the correct times to pray each salah</li>
+      <li>List the conditions required before salah is valid</li></ul>
+  </div>
+  <h4>The Qiblah — Our Direction of Prayer</h4>
+  <p>The <strong>qiblah</strong> is the direction of the Ka'bah in Makkah. Every Muslim around the world faces the Ka'bah when they pray. This unifies all Muslims — whether you are in London, Cairo, or Tokyo, you all face the same direction when you stand before Allah.</p>
+
+  <h4>Times of the 5 Daily Prayers</h4>
+  <table>
+    <tr><th>Prayer</th><th>Time</th></tr>
+    <tr><td><strong>Fajr</strong></td><td>From true dawn until just before sunrise</td></tr>
+    <tr><td><strong>Dhuhr</strong></td><td>After the sun passes its peak until the shadow equals the object</td></tr>
+    <tr><td><strong>Asr</strong></td><td>From when Dhuhr ends until just before sunset</td></tr>
+    <tr><td><strong>Maghrib</strong></td><td>From sunset until the red glow disappears</td></tr>
+    <tr><td><strong>Isha'</strong></td><td>From when Maghrib ends until just before Fajr</td></tr>
+  </table>
+
+  <h4>Conditions for Valid Salah</h4>
+  <ul>
+    <li><strong>Purity (Taharah):</strong> The body, clothing, and place of prayer must be clean. Wudu must be performed.</li>
+    <li><strong>Facing the Qiblah:</strong> Face the direction of the Ka'bah in Makkah.</li>
+    <li><strong>Correct Time:</strong> Pray within the proper time window for each salah.</li>
+    <li><strong>Covering the ʿAwrah:</strong> The body must be properly covered.</li>
+    <li><strong>Intention (Niyyah):</strong> Make a clear intention in the heart for which salah you are praying.</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is the qiblah? Why do all Muslims face it during salah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Fajr</div>
+          <div class="connect-item">Dhuhr</div>
+          <div class="connect-item">Maghrib</div>
+          <div class="connect-item">Isha'</div>
+        </div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">After sunset until red glow disappears</div>
+          <div class="connect-item">True dawn until before sunrise</div>
+          <div class="connect-item">After Maghrib ends</div>
+          <div class="connect-item">After sun passes its peak</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">List</span>
+      <p>Write <strong>four conditions</strong> that must be met before salah is valid.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Multiple Choice</span>
+      <p>What is "niyyah"?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Wudu (ablution)</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Intention in the heart before salah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The direction of prayer</div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 4</div>
+</div>
+
+<!-- ─────────────────────── FIQH L5 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 5</div>
+    <h3>Perfecting Wudu</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Perform the steps of wudu in the correct order</li>
+      <li>Recall what to say before and after wudu</li>
+      <li>Explain the benefits of using a siwak</li></ul>
+  </div>
+  <h4>Before Wudu</h4>
+  <p>Before beginning wudu, say: <strong>Bismillah</strong> (بِسْمِ الله). This is a sunnah that brings blessings to your purification.</p>
+  <h4>The Steps of Wudu</h4>
+  <ol>
+    <li><strong>Intention (Niyyah):</strong> Make intention in your heart to purify yourself for salah.</li>
+    <li><strong>Wash both hands</strong> three times, up to the wrist.</li>
+    <li><strong>Rinse mouth</strong> three times (with water, not swallowing).</li>
+    <li><strong>Sniff water into nose</strong> three times and blow it out.</li>
+    <li><strong>Wash the face</strong> three times (from hairline to chin, ear to ear).</li>
+    <li><strong>Wash right arm</strong> three times up to and including the elbow, then the left.</li>
+    <li><strong>Wipe the head</strong> once with wet hands (from forehead to neck).</li>
+    <li><strong>Wipe the ears</strong> once with wet index fingers and thumbs.</li>
+    <li><strong>Wash right foot</strong> three times up to and including the ankle, then the left.</li>
+  </ol>
+  <h4>After Wudu</h4>
+  <p>After finishing wudu, recite the Shahadah and add: <em>"O Allah, make me among those who repent and make me among those who purify themselves."</em></p>
+  <h4>The Siwak</h4>
+  <p>The Prophet ﷺ strongly encouraged using the <strong>siwak</strong> (miswak — a natural teeth-cleaning twig) before wudu and salah. He said: <em>"Were it not for the hardship it would place on my ummah, I would command them to use the siwak before every salah."</em> It cleans teeth, freshens the mouth, and is a beloved sunnah.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Ordering</span>
+      <p>Number these steps of wudu in the correct order (1–5):</p>
+      <div style="margin-left:5mm;font-size:11pt;">
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Wash the face</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Say Bismillah and make niyyah</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Wipe the head</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Rinse mouth</div>
+        <div style="padding:2mm;">___ Wash feet</div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What is a siwak? Why did the Prophet ﷺ recommend it?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> You wash each part of the body once during wudu.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> You say Bismillah before starting wudu.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The right arm is washed before the left.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What do you say after completing wudu?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 5</div>
+</div>
+
+<!-- ─────────────────────── FIQH L6 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 6</div>
+    <h3>The Virtues of Wudu</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>List the virtues and rewards of making wudu</li>
+      <li>Explain how wudu purifies sins</li>
+      <li>Understand why staying in a state of wudu is recommended</li></ul>
+  </div>
+  <h4>The Amazing Rewards of Wudu</h4>
+  <p>Wudu is not just about physical cleanliness — it is also a spiritual cleansing. The Prophet ﷺ taught us remarkable things about the rewards of wudu:</p>
+  <div class="callout hadith">
+    <div class="callout-title">Hadith — Muslim</div>
+    <em>"When a Muslim washes his face during wudu, every sin he contemplated with his eyes is washed away. When he washes his hands, every sin his hands committed is erased. When he washes his feet, every sin towards which his feet walked is washed away — until he emerges purified from sin."</em>
+  </div>
+  <ul>
+    <li>Sins are forgiven with each drop of water</li>
+    <li>On the Day of Judgement, those who made wudu regularly will shine with light (ghurrah) on their faces, hands, and feet</li>
+    <li>Wudu increases concentration and focus in salah</li>
+    <li>Being in a state of wudu throughout the day is a sign of love for Allah</li>
+  </ul>
+  <h4>Stay in Wudu Throughout the Day</h4>
+  <p>The Prophet ﷺ said: <em>"Maintain wudu and Allah will increase your lifespan."</em> This doesn't mean wudu never breaks — it means making a habit of renewing wudu quickly whenever it does. Being in a state of purity keeps you ready to pray at any moment and keeps your heart connected to Allah.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>According to the hadith, what happens to sins when a Muslim performs wudu?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>What will believers who regularly made wudu have on the Day of Judgement?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> A crown on their head</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Light shining from their faces, hands, and feet</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A special angel beside them</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>Name <strong>three benefits</strong> of staying in wudu throughout the day.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How does wudu connect us to Allah spiritually — not just physically?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 6</div>
+</div>
+
+<!-- ─────────────────────── FIQH L8 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 8</div>
+    <h3>Tayammum (Dry Ablution)</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define tayammum</li>
+      <li>Know when tayammum can replace wudu</li>
+      <li>Demonstrate the method of tayammum</li></ul>
+  </div>
+  <h4>What Is Tayammum?</h4>
+  <p><strong>Tayammum</strong> is dry purification using clean earth or dust. It is a mercy from Allah — when water is unavailable or using it would cause harm, Allah allows us to use clean earth to purify ourselves for salah. This shows that Islam is a religion of ease.</p>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 4:43</div>
+    <em>"...and if you are ill or on a journey or one of you comes from the toilet or you have touched women and find no water, then seek clean earth and wipe over your faces and hands."</em>
+  </div>
+  <h4>When Is Tayammum Allowed?</h4>
+  <ul>
+    <li>When water is <strong>not available</strong> (e.g., in a desert)</li>
+    <li>When using water would <strong>harm the body</strong> (e.g., a serious wound or illness)</li>
+    <li>When water is available but there is <strong>genuine difficulty</strong> in reaching it</li>
+    <li>When the <strong>time for salah will expire</strong> before water can be found</li>
+  </ul>
+  <h4>How to Perform Tayammum</h4>
+  <ol>
+    <li>Make the <strong>intention</strong> (niyyah) for tayammum.</li>
+    <li>Say <strong>Bismillah</strong>.</li>
+    <li>Strike both hands lightly on <strong>clean earth or dust</strong>.</li>
+    <li>Wipe the face once with both hands.</li>
+    <li>Strike hands on earth again and wipe the right arm up to the elbow, then the left.</li>
+  </ol>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Tayammum is dry purification using clean ___________________. It replaces wudu when ___________________ is unavailable.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Give <strong>two situations</strong> where tayammum is permitted.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Ordering</span>
+      <p>Number these steps of tayammum in the correct order:</p>
+      <div style="margin-left:5mm;font-size:11pt;">
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Wipe the face</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Make niyyah and say Bismillah</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Strike hands on earth (2nd time) and wipe arms</div>
+        <div style="padding:2mm;">___ Strike both hands on clean earth</div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What does the allowance of tayammum tell us about the nature of Islam?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 8</div>
+</div>
+
+<!-- ─────────────────────── FIQH L9 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 9</div>
+    <h3>Covering My Body – In and Out of Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define ʿawrah</li>
+      <li>Identify what must be covered for men and women</li>
+      <li>Dress appropriately for salah</li></ul>
+  </div>
+  <h4>What Is the ʿAwrah?</h4>
+  <p>The <strong>ʿawrah</strong> is the part of the body that must be covered in front of others. Covering the ʿawrah is a command from Allah — it is an act of modesty (hayaa') and is compulsory in salah and generally in public.</p>
+  <table>
+    <tr><th>Person</th><th>ʿAwrah in Salah</th><th>ʿAwrah in Public</th></tr>
+    <tr><td><strong>Men</strong></td><td>Navel to knee (must be covered)</td><td>Navel to knee</td></tr>
+    <tr><td><strong>Women</strong></td><td>Entire body except face and hands</td><td>Entire body except face and hands</td></tr>
+  </table>
+  <h4>Dressing for Salah</h4>
+  <ul>
+    <li>Wear <strong>clean clothes</strong> — free of filth (najas)</li>
+    <li>Clothes should be <strong>loose enough</strong> to cover properly and allow movement in prayer</li>
+    <li>Boys: at minimum, navel to knee must be covered</li>
+    <li>Girls: head covered with a hijab, full body except face and hands</li>
+  </ul>
+  <div class="fact-box"><strong>Remember:</strong> How we dress in salah is our way of showing respect when we stand before Allah — our King. We dress our best for important events, so why not for our meeting with Allah?</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>The ʿawrah is the part of the body that must be ___________________. For a man in salah, this is from the ___________________ to the ___________________.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>What must a girl cover during salah?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Only her hair</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Entire body except face and hands</div>
+      <div class="mc-option"><div class="mc-bubble"></div> From navel to knee</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>Why should our clothes be clean and respectful for salah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Salah is valid even if the ʿawrah is not covered.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Covering the ʿawrah is an act of modesty commanded by Allah.</div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 9</div>
+</div>
+
+<!-- ─────────────────────── FIQH L10 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lesson 10</div>
+    <h3>Adhan: The Call to Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Recognise the words of the adhan</li>
+      <li>Know who calls the adhan (mu'adhdhin)</li>
+      <li>Describe two ways to respond to the adhan</li></ul>
+  </div>
+  <h4>The Adhan — A Beautiful Call</h4>
+  <p>The <strong>adhan</strong> is the call to salah. It is announced five times a day from mosques around the world. It reminds Muslims everywhere to stop what they are doing and come to worship Allah.</p>
+  <p>The person who calls the adhan is called the <strong>mu'adhdhin</strong>. The most famous mu'adhdhin in Islamic history was <strong>Bilal ibn Rabah</strong> (may Allah be pleased with him), chosen by the Prophet ﷺ himself.</p>
+  <h4>The Words of the Adhan</h4>
+  <div class="callout" style="font-family:'Amiri',serif;font-size:12pt;line-height:2;">
+    <div style="direction:rtl;text-align:right;color:var(--green);">
+      اللهُ أَكْبَر — اللهُ أَكْبَر (×2)<br>
+      أَشْهَدُ أَن لا إِلَهَ إِلَّا الله (×2)<br>
+      أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ الله (×2)<br>
+      حَيَّ عَلَى الصَّلَاة (×2)<br>
+      حَيَّ عَلَى الفَلَاح (×2)<br>
+      اللهُ أَكْبَر — اللهُ أَكْبَر<br>
+      لَا إِلَهَ إِلَّا الله
+    </div>
+    <p style="margin-top:3mm;font-family:'Lato',sans-serif;font-size:10pt;color:#555;"><em>Allah is the Greatest · I bear witness there is no god but Allah · I bear witness Muhammad is Allah's Messenger · Come to prayer · Come to success · Allah is the Greatest · There is no god but Allah</em></p>
+  </div>
+  <h4>How to Respond to the Adhan</h4>
+  <ol>
+    <li><strong>Repeat what the mu'adhdhin says</strong> (except for "Hayya ʿalas-Salah" and "Hayya ʿalal-Falah" — instead say: "La hawla wa la quwwata illa billah")</li>
+    <li>After the adhan, recite the <strong>du'a of the adhan</strong> asking Allah to give the Prophet ﷺ the highest station (al-Wasilah)</li>
+  </ol>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is the adhan? When is it called?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Fill in the Blanks</span>
+      <p>The person who calls the adhan is called the ___________________. The most famous one in history was ___________________.</p>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What should we say when the mu'adhdhin says "Hayya ʿalas-Salah"?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Repeat "Hayya ʿalas-Salah"</div>
+      <div class="mc-option"><div class="mc-bubble"></div> La hawla wa la quwwata illa billah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Allahu Akbar</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What are two things we should do when we hear the adhan?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lesson 10</div>
+</div>
+
+<!-- ─────────────────────── FIQH L11–12 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 11 &amp; 12</div>
+    <h3>Where &amp; How to Pray Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Identify where salah can and cannot be prayed</li>
+      <li>Review the full method of salah and its adhkar</li>
+      <li>Distinguish between 2, 3, and 4 rak'ah prayers</li></ul>
+  </div>
+  <h4>Where Can I Pray?</h4>
+  <p>The Prophet ﷺ said: <em>"The entire earth has been made a place of prostration (masjid) for me."</em> Salah can be prayed almost anywhere as long as the place is <strong>clean</strong>. The best places to pray are:</p>
+  <ul>
+    <li>The <strong>masjid</strong> (mosque) — the most rewarding</li>
+    <li>At home — especially recommended for women</li>
+    <li>Any clean outdoor space</li>
+  </ul>
+  <p><strong>Salah should NOT be prayed in:</strong> bathrooms, rubbish areas, graveyards (as a general rule), or any unclean place.</p>
+
+  <h4>A Summary of the Salah Method</h4>
+  <table>
+    <tr><th>Step</th><th>Action</th><th>What to Say</th></tr>
+    <tr><td>1</td><td>Takbirat al-Ihram</td><td>"Allahu Akbar" (opening)</td></tr>
+    <tr><td>2</td><td>Standing (Qiyam)</td><td>Al-Fatihah + a surah</td></tr>
+    <tr><td>3</td><td>Bowing (Ruku')</td><td>"Subhana Rabbiya al-'Azim" (×3)</td></tr>
+    <tr><td>4</td><td>Standing up from Ruku'</td><td>"Sami'a Allahu liman hamidah; Rabbana lakal hamd"</td></tr>
+    <tr><td>5</td><td>Prostration (Sujud)</td><td>"Subhana Rabbiya al-A'la" (×3)</td></tr>
+    <tr><td>6</td><td>Sitting between Sujud</td><td>"Rabbighfir li"</td></tr>
+    <tr><td>7</td><td>Final sitting (Tashahhud)</td><td>At-Tashahhud + Salawat</td></tr>
+    <tr><td>8</td><td>Tasleem (ending)</td><td>"Assalamu ʿalaykum wa rahmatullah" (right, then left)</td></tr>
+  </table>
+
+  <h4>Number of Rak'ahs</h4>
+  <table>
+    <tr><th>Salah</th><th>Rak'ahs</th><th>Silent/Loud?</th></tr>
+    <tr><td>Fajr</td><td>2</td><td>Loud</td></tr>
+    <tr><td>Dhuhr</td><td>4</td><td>Silent</td></tr>
+    <tr><td>Asr</td><td>4</td><td>Silent</td></tr>
+    <tr><td>Maghrib</td><td>3</td><td>Loud (first 2)</td></tr>
+    <tr><td>Isha'</td><td>4</td><td>Loud (first 2)</td></tr>
+  </table>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Can salah be prayed anywhere? What is the one condition for the place of prayer?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>How many rak'ahs does Maghrib have?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> 2</div>
+      <div class="mc-option"><div class="mc-bubble"></div> 3</div>
+      <div class="mc-option"><div class="mc-bubble"></div> 4</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col">
+          <div class="connect-item">Ruku'</div>
+          <div class="connect-item">Sujud</div>
+          <div class="connect-item">Tasleem</div>
+          <div class="connect-item">Takbir</div>
+        </div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Opening the prayer</div>
+          <div class="connect-item">Bowing</div>
+          <div class="connect-item">Ending the prayer with salam</div>
+          <div class="connect-item">Prostration</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Which prayers are prayed silently? Which are prayed loudly?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 11–12</div>
+</div>
+
+<!-- ─────────────────────── FIQH L13–15 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 13–15</div>
+    <h3>The Fara'id of Salah &amp; Breakers of Salah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define fard and list the compulsory acts of salah</li>
+      <li>Know the number of rak'ahs for each salah</li>
+      <li>Identify actions that break salah</li></ul>
+  </div>
+  <h4>Fard (Compulsory) Acts of Salah</h4>
+  <p>A <strong>fard</strong> is something compulsory — if it is missed, salah is invalid. There are 14 fara'id (compulsory acts) in salah:</p>
+  <ol style="columns:2;font-size:10.5pt;margin-left:5mm;">
+    <li>Intention (Niyyah)</li>
+    <li>Opening Takbir (Allahu Akbar)</li>
+    <li>Standing upright (Qiyam)</li>
+    <li>Reciting Al-Fatihah</li>
+    <li>Ruku' (bowing)</li>
+    <li>Staying still in Ruku'</li>
+    <li>Rising from Ruku'</li>
+    <li>First Sujud (prostration)</li>
+    <li>Staying still in Sujud</li>
+    <li>Rising from first Sujud</li>
+    <li>Second Sujud</li>
+    <li>Final sitting (Qa'dah)</li>
+    <li>Reciting Tashahhud in final sitting</li>
+    <li>Tasleem (ending Salam)</li>
+  </ol>
+
+  <h4>Actions That Break Salah</h4>
+  <ul>
+    <li>Speaking deliberately</li>
+    <li>Laughing out loud</li>
+    <li>Eating or drinking</li>
+    <li>Turning away from the qiblah (turning the chest)</li>
+    <li>Losing wudu during salah</li>
+    <li>Performing an extra rak'ah deliberately</li>
+    <li>Leaving out a fard act deliberately</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What does the word "fard" mean? What happens to salah if a fard is left out?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">List</span>
+      <p>Name <strong>five</strong> of the 14 fara'id of salah.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>Which of the following BREAKS salah?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Saying "Ameen" quietly</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Speaking deliberately during salah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Sneezing and saying Alhamdulillah</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Eating a small bite of food does not break salah.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Losing wudu during salah breaks it.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Reciting Al-Fatihah is a fard of salah.</div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 13–15</div>
+</div>
+
+<!-- ─────────────────────── FIQH L16–18 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 16–18</div>
+    <h3>Fasting in Ramadan</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define sawm and explain the significance of Ramadan</li>
+      <li>Explain what taqwa means and how fasting builds it</li>
+      <li>Describe how to make Ramadan days and nights special</li></ul>
+  </div>
+  <h4>What Is Sawm?</h4>
+  <p><strong>Sawm</strong> (fasting) means to abstain from eating, drinking, and bad behaviour from the true dawn (Fajr) until sunset (Maghrib). It is the <strong>4th Pillar of Islam</strong> and is obligatory in the month of <strong>Ramadan</strong> — the 9th month of the Islamic calendar.</p>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 2:183</div>
+    <em>"O you who believe, fasting is prescribed for you as it was prescribed for those before you, so that you may attain taqwa."</em>
+  </div>
+  <h4>Taqwa — The Goal of Fasting</h4>
+  <p><strong>Taqwa</strong> means being aware of Allah at all times and being mindful of what pleases and displeases Him. Fasting builds taqwa because it teaches us to control our desires for Allah's sake. If you can stop yourself from food and drink for Allah, you can stop yourself from any sin!</p>
+  <h4>Suhur and Iftar</h4>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Sunnah</th></tr>
+    <tr><td><strong>Suhur</strong></td><td>Pre-dawn meal before Fajr</td><td>Highly recommended — "There is blessing in suhur"</td></tr>
+    <tr><td><strong>Iftar</strong></td><td>Breaking the fast at Maghrib</td><td>Break with dates and water, say the iftar du'a</td></tr>
+  </table>
+  <h4>Making Ramadan Special</h4>
+  <ul>
+    <li>Read extra Qur'an every day</li>
+    <li>Pray Tarawih at night</li>
+    <li>Give more sadaqah (charity)</li>
+    <li>Fast with your tongue too — avoid bad words, gossip, and arguments</li>
+    <li>Make du'a especially in the last 10 nights</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is the definition of sawm? When does the fast begin and end each day?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Fill in the Blanks</span>
+      <p>The goal of fasting, according to the Qur'an, is to gain ___________________. This word means being ___________________ of Allah at all times.</p>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col"><div class="connect-item">Suhur</div><div class="connect-item">Iftar</div><div class="connect-item">Tarawih</div><div class="connect-item">Taqwa</div></div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Extra night prayer in Ramadan</div>
+          <div class="connect-item">Mindfulness and fear of Allah</div>
+          <div class="connect-item">Pre-dawn meal</div>
+          <div class="connect-item">Breaking the fast at sunset</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>List <strong>three ways</strong> you can make Ramadan special beyond just not eating.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 16–18</div>
+</div>
+
+<!-- ─────────────────────── FIQH L19–20 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 19–20</div>
+    <h3>Laylat al-Qadr &amp; Eid al-Fitr</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain why Ramadan is the month of the Qur'an</li>
+      <li>Identify when Laylat al-Qadr occurs and why it is special</li>
+      <li>Describe the sunnah acts of Eid al-Fitr and Sadaqat al-Fitr</li></ul>
+  </div>
+  <h4>Ramadan — The Month of the Qur'an</h4>
+  <p>The Qur'an was first revealed to the Prophet ﷺ in the month of Ramadan. That is why Ramadan is called <em>Shahr al-Qur'an</em> (the Month of the Qur'an). Muslims try to complete the entire Qur'an during Ramadan — many recite it in Tarawih prayers.</p>
+  <h4>Laylat al-Qadr — The Night of Decree</h4>
+  <p><strong>Laylat al-Qadr</strong> (The Night of Power/Decree) is the greatest night of the year. It falls in the <strong>last 10 odd nights of Ramadan</strong> (21st, 23rd, 25th, 27th, or 29th). One act of worship on this night equals worship of <strong>more than 83 years!</strong></p>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 97:3</div>
+    <em>"The Night of Decree is better than a thousand months."</em>
+  </div>
+  <h4>Eid al-Fitr — The Day of Happiness</h4>
+  <p>Eid al-Fitr is celebrated on the 1st of Shawwal (the month after Ramadan). It is a day of joy and gratitude.</p>
+  <p><strong>Sunnah Acts of Eid:</strong></p>
+  <ul>
+    <li>Wake up early and make ghusl (full bath)</li>
+    <li>Wear your best clothes</li>
+    <li>Eat dates before going to the Eid prayer</li>
+    <li>Go to Eid salah and say Eid takbirs: <em>"Allahu Akbar, Allahu Akbar, La ilaha illallah, Allahu Akbar, Allahu Akbar, wa lillahil hamd."</em></li>
+    <li>Take a different route home</li>
+    <li>Greet everyone with "Eid Mubarak!"</li>
+  </ul>
+  <p><strong>Sadaqat al-Fitr:</strong> Before the Eid prayer, every Muslim gives a small amount of food or money to the poor — this is called Sadaqat al-Fitr. It ensures that the poor can also celebrate Eid with joy.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why is Ramadan called "the Month of the Qur'an"?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>Laylat al-Qadr is better than how many months?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> 10 months</div>
+      <div class="mc-option"><div class="mc-bubble"></div> 1,000 months</div>
+      <div class="mc-option"><div class="mc-bubble"></div> 100 months</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>What is Sadaqat al-Fitr? Why is it important?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">List</span>
+      <p>Write <strong>four</strong> sunnah acts to perform on Eid al-Fitr.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 19–20</div>
+</div>
+
+<!-- ─────────────────────── FIQH L22–23 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 22–23</div>
+    <h3>Zakah &amp; Sadaqah</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define zakah and explain its benefits</li>
+      <li>Define sadaqah and its different forms</li>
+      <li>Explain how wealth should be used in Islam</li></ul>
+  </div>
+  <div class="two-col">
+    <div>
+      <h4>Zakah — Compulsory Charity</h4>
+      <p><strong>Zakah</strong> is the <strong>3rd Pillar of Islam</strong>. Every Muslim who owns wealth above a certain amount (nisab) for one lunar year must give 2.5% of it to those in need. Zakah purifies wealth and reminds us that what we have is a gift from Allah.</p>
+      <p><strong>Benefits of Zakah:</strong></p>
+      <ul>
+        <li>Purifies our wealth and hearts from greed</li>
+        <li>Helps the poor and needy</li>
+        <li>Brings barakah (blessing) into your remaining wealth</li>
+        <li>Draws us closer to Allah</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sadaqah — Voluntary Charity</h4>
+      <p><strong>Sadaqah</strong> is any voluntary act of goodness — it is not limited to money. The Prophet ﷺ said: <em>"Every good deed is sadaqah."</em></p>
+      <p><strong>Forms of Sadaqah:</strong></p>
+      <ul>
+        <li>Giving money or food</li>
+        <li>Smiling at someone</li>
+        <li>Removing something harmful from the road</li>
+        <li>Planting a tree</li>
+        <li>Sharing knowledge</li>
+        <li>Making du'a for others</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fact-box"><strong>Did You Know?</strong> The Prophet ﷺ said: <em>"Sadaqah does not decrease wealth."</em> When you give for Allah, He gives you back more — in this life and the next!</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Zakah is the ___ Pillar of Islam. The percentage given is ___ % of savings held for one lunar year.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Give <strong>three examples</strong> of sadaqah that do not involve money.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>According to the Prophet ﷺ, giving sadaqah:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Makes a person poorer</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Does not decrease wealth</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only helps in the next life</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How does paying zakah benefit both the giver and the receiver?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 22–23</div>
+</div>
+
+<!-- ─────────────────────── FIQH L24–25 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Fiqh · Lessons 24–25</div>
+    <h3>Hajj: In the Footsteps of the Prophets</h3>
+    <div class="domain-label">Fiqh</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Identify when Hajj takes place and its significance</li>
+      <li>Memorise the Talbiyah and understand its meaning</li>
+      <li>Define tawaf and sa'y and explain key rituals of Hajj</li></ul>
+  </div>
+  <h4>When Does Hajj Take Place?</h4>
+  <p><strong>Hajj</strong> is the <strong>5th Pillar of Islam</strong> and takes place in the month of <strong>Dhul Hijjah</strong> (the 12th month of the Islamic calendar). It is obligatory for every Muslim who is physically and financially able to perform it at least once in a lifetime.</p>
+  <h4>The Talbiyah — The Pilgrim's Call</h4>
+  <div class="callout" style="text-align:center;">
+    <div style="font-family:'Amiri',serif;font-size:14pt;direction:rtl;color:var(--green);margin-bottom:2mm;">
+      لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ
+    </div>
+    <em>"Here I am, O Allah, here I am. Here I am — You have no partner — here I am. Truly all praise, favour, and sovereignty belong to You. You have no partner."</em>
+  </div>
+  <h4>Key Rituals of Hajj</h4>
+  <table>
+    <tr><th>Ritual</th><th>What It Means</th><th>Connects To</th></tr>
+    <tr><td><strong>Tawaf</strong></td><td>Circling the Ka'bah 7 times counter-clockwise</td><td>Ibrahim &amp; Isma'il building the Ka'bah</td></tr>
+    <tr><td><strong>Sa'y</strong></td><td>Walking 7 times between Safa and Marwah</td><td>Hajar searching for water for baby Isma'il</td></tr>
+    <tr><td><strong>Wuquf at Arafah</strong></td><td>Standing in prayer on the plain of Arafah</td><td>The greatest day of the year — like the Day of Judgement</td></tr>
+    <tr><td><strong>Rami al-Jamarat</strong></td><td>Throwing stones at three pillars</td><td>Ibrahim rejecting Shaytan</td></tr>
+  </table>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Hajj takes place in the month of ___________________. It is the ___ Pillar of Islam.</p>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col"><div class="connect-item">Tawaf</div><div class="connect-item">Sa'y</div><div class="connect-item">Arafah</div><div class="connect-item">Rami</div></div>
+        <div class="connect-line">····</div>
+        <div class="connect-col">
+          <div class="connect-item">Throwing stones to remember Ibrahim rejecting Shaytan</div>
+          <div class="connect-item">Walking between Safa and Marwah</div>
+          <div class="connect-item">Standing in prayer — the greatest day</div>
+          <div class="connect-item">Circling the Ka'bah 7 times</div>
+        </div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>Write the Talbiyah in English and explain its meaning.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How does performing Hajj bring a Muslim closer to Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Fiqh · Lessons 24–25</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  DOMAIN 3 DIVIDER — ADAB & AKHLAQ                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="domain-divider">
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div style="font-family:'Amiri',serif;font-size:22pt;color:var(--gold);margin-bottom:2mm;">الأدب والأخلاق</div>
+    <h2>Domain Three<br>Adab &amp; Akhlaq</h2>
+    <div class="domain-tagline">"I was only sent to perfect good character."<br><em style="font-size:10pt;">— Prophet Muhammad ﷺ (Ahmad)</em></div>
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div class="img-placeholder" style="height:50mm;border-style:solid;">
+      ✦ Geometric star and lattice pattern — representing inner beauty of character
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 1 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lesson 1</div>
+    <h3>My Prophet Had the Best Character</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain the difference between adab and akhlaq</li>
+      <li>Identify three ways to improve my character</li>
+      <li>Evaluate my own manners using a self-checklist</li></ul>
+  </div>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 68:4</div>
+    <em>"And indeed, you [O Muhammad] are of great moral character."</em>
+  </div>
+  <h4>Adab vs. Akhlaq</h4>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><strong>Adab</strong> — الأدب</td><td>Etiquette: specific good manners and behaviours</td><td>Saying Salam, eating with the right hand</td></tr>
+    <tr><td><strong>Akhlaq</strong> — الأخلاق</td><td>Character: the inner qualities that drive all actions</td><td>Honesty, kindness, patience, humility</td></tr>
+  </table>
+  <h4>Three Ways to Improve Your Character</h4>
+  <ol>
+    <li><strong>Ask Allah:</strong> Recite: <em>"Allahumma hassin khuluqi" — O Allah, beautify my character."</em></li>
+    <li><strong>Learn about the Prophet ﷺ:</strong> Study his life — he is the living example of the Qur'an in action.</li>
+    <li><strong>Strive to be your best:</strong> When you notice a bad habit, work on it — one small improvement at a time.</li>
+  </ol>
+  <h4>Self-Evaluation Checklist</h4>
+  <p>How often do you do these? Tick: <strong>Always / Sometimes / Never</strong></p>
+  <table style="font-size:10pt;">
+    <tr><th>Good Manner</th><th>Always</th><th>Sometimes</th><th>Never</th></tr>
+    <tr><td>I say Salam when I enter</td><td>☐</td><td>☐</td><td>☐</td></tr>
+    <tr><td>I listen without interrupting</td><td>☐</td><td>☐</td><td>☐</td></tr>
+    <tr><td>I thank people for helping me</td><td>☐</td><td>☐</td><td>☐</td></tr>
+    <tr><td>I tell the truth even when it is hard</td><td>☐</td><td>☐</td><td>☐</td></tr>
+    <tr><td>I keep my promises</td><td>☐</td><td>☐</td><td>☐</td></tr>
+  </table>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is the difference between adab and akhlaq? Give one example of each.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Write the du'a for beautifying character in English. When should you say it?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What does Qur'an 68:4 tell us about the Prophet ﷺ?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> He was very wealthy</div>
+      <div class="mc-option"><div class="mc-bubble"></div> He had the greatest moral character</div>
+      <div class="mc-option"><div class="mc-bubble"></div> He was the strongest physically</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Looking at your self-evaluation checklist, pick ONE area to improve. How will you do it?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lesson 1</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 2 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lesson 2</div>
+    <h3>My Prophet Was Trustworthy</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain the meaning of amanah</li>
+      <li>Describe the Prophet's titles as-Sadiq and al-Amin</li>
+      <li>Show trustworthiness at home, school, and in the community</li></ul>
+  </div>
+  <h4>Amanah — Trust</h4>
+  <p><strong>Amanah</strong> (أمانة) means trustworthiness — fulfilling the responsibilities placed upon you with honesty and reliability. Before prophethood, the Prophet ﷺ was known throughout Makkah by two great titles:</p>
+  <div class="two-col">
+    <div class="name-box" style="display:block;">
+      <span class="arabic-name">الصَّادِق</span>
+      <span class="translation">As-Sadiq — The Truthful</span>
+    </div>
+    <div class="name-box" style="display:block;">
+      <span class="arabic-name">الأَمِين</span>
+      <span class="translation">Al-Amin — The Trustworthy</span>
+    </div>
+  </div>
+  <div class="story-box" style="margin-top:5mm;">
+    <p>When Khadijah (may Allah be pleased with her) was looking for someone honest to manage her trade, everyone pointed to Muhammad ﷺ. She hired him, and he proved himself completely trustworthy. She was so impressed by his honesty and character that she later proposed marriage to him. <em>Trust opens doors that nothing else can!</em></p>
+  </div>
+  <h4>Our Body Is an Amanah</h4>
+  <p>Even your own body is an amanah from Allah. He gave it to you to look after — eat well, sleep well, stay clean, and use it to do good. One day, you will return it to Allah and will be asked how you cared for it.</p>
+  <h4>How to Show Trustworthiness</h4>
+  <ul>
+    <li><strong>At home:</strong> Return borrowed things, keep family secrets</li>
+    <li><strong>At school:</strong> Never cheat in tests, return things you find</li>
+    <li><strong>In the community:</strong> Keep promises, never betray a confidence</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What are the Prophet's two titles? What do they mean?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Why did Khadijah hire the Prophet ﷺ for her trade? What does this tell us about the value of trustworthiness?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>The body being an "amanah from Allah" means:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> We can do whatever we want with it</div>
+      <div class="mc-option"><div class="mc-bubble"></div> We are responsible for caring for it properly</div>
+      <div class="mc-option"><div class="mc-bubble"></div> It belongs to our parents</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Give one example of trustworthiness you can show at school this week.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lesson 2</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 3 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lesson 3</div>
+    <h3>My Prophet Was Very Merciful</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define rahmah (mercy) and describe the Prophet's mercy</li>
+      <li>Explain how the Prophet showed kindness to children</li>
+      <li>Apply mercy in my own interactions</li></ul>
+  </div>
+  <h4>What Is Rahmah?</h4>
+  <p><strong>Rahmah</strong> (رَحْمَة) means mercy, compassion, and kindness. It is one of the most beloved qualities in Islam. Allah Himself describes Himself as Ar-Rahman and Ar-Rahim — The Most Merciful and the Especially Merciful. The Prophet ﷺ embodied this quality more than anyone.</p>
+  <h4>The Prophet's Kindness to Children</h4>
+  <p>The Prophet ﷺ had a special love for children. He would play with them, tickle them, carry them on his shoulders, and make time for them. He never made a child feel unimportant. The Companions were amazed by how gentle he was with the young.</p>
+  <div class="story-box">
+    <p>A young boy named <strong>Samurah ibn Jundub</strong> narrated that as a child, he was allowed to pray behind the Prophet ﷺ. After salah, the Prophet ﷺ turned and placed his blessed hand on Samurah's head with a warm smile. Samurah said he never forgot that touch — it was full of warmth and love. Such was the mercy of our Prophet ﷺ.</p>
+  </div>
+  <h4>How to Show Rahmah</h4>
+  <ul>
+    <li>Be kind to younger siblings and children</li>
+    <li>Help someone without being asked</li>
+    <li>Comfort a friend who is sad</li>
+    <li>Be gentle with animals</li>
+    <li>Forgive easily</li>
+  </ul>
+  <div class="callout hadith">
+    <div class="callout-title">Hadith</div>
+    <em>"Show mercy to those on earth, and the One in heaven will show mercy to you."</em>
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is rahmah? Which of Allah's Names are connected to this quality?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What does the story of Samurah ibn Jundub tell us about the Prophet's character?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>According to the hadith, if you show mercy to people on earth, then:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> You will be rewarded with money</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Allah will show mercy to you</div>
+      <div class="mc-option"><div class="mc-bubble"></div> You will never have any problems</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Describe one situation from your life where you showed — or could show — rahmah to someone.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lesson 3</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 4 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lesson 4</div>
+    <h3>My Prophet Was Grateful</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain the importance of shukr (gratitude)</li>
+      <li>Know Allah's Name ash-Shakur</li>
+      <li>Apply six practical ways to express gratitude</li></ul>
+  </div>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 14:34</div>
+    <em>"And if you tried to count the blessings of Allah, you could not enumerate them."</em>
+  </div>
+  <div class="story-box">
+    <p>The Prophet ﷺ used to pray so much at night that his feet would swell. His wife Aisha (may Allah be pleased with her) asked: "O Messenger of Allah, why do you pray so much when Allah has already forgiven all your sins?" He replied: <em>"Should I not then be a grateful servant of Allah?"</em> This shows us: gratitude is expressed through action, not just words.</p>
+  </div>
+  <h4>Ash-Shakur — Allah Appreciates</h4>
+  <p>Allah's Name <strong>Ash-Shakur</strong> means The Most Appreciative. This means Allah never lets any good deed go unrewarded — even a tiny act of goodness is appreciated by Allah and multiplied in reward.</p>
+  <h4>Six Ways to Express Shukr</h4>
+  <ol>
+    <li>Say <strong>Alhamdulillah</strong> throughout the day</li>
+    <li>Use Allah's gifts to <strong>do good</strong> — use your strength to help, your mouth to speak kindly</li>
+    <li>Recite the <strong>morning and evening du'as</strong> of gratitude</li>
+    <li><strong>Never complain</strong> about what you have</li>
+    <li>Share your blessings with others</li>
+    <li>When you see something you like, say: <em>"Ma sha Allah, Alhamdulillah"</em></li>
+  </ol>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why did the Prophet ﷺ pray so much even though his sins were forgiven? What does this teach us?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Fill in the Blanks</span>
+      <p>Allah's Name Ash-Shakur means ___________________. This means He never lets any good deed go ___________________.</p>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>List <strong>three practical ways</strong> to show gratitude to Allah today.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Write down <strong>five blessings</strong> you are grateful for today and why.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lesson 4</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 5 & 6 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lessons 5 &amp; 6</div>
+    <h3>My Prophet Loved Sadaqah &amp; Respected Elders</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define sadaqah broadly and identify various charitable acts</li>
+      <li>Know who "elders" includes and how to respect them</li>
+      <li>Show respect in different scenarios</li></ul>
+  </div>
+  <h4>Sadaqah — More Than Money</h4>
+  <p>Sadaqah is not just about giving money. The Prophet ﷺ said: <em>"Every act of goodness is sadaqah."</em> There are acts of sadaqah for every joint in your body — 360 joints means 360 acts of goodness every day! A few examples:</p>
+  <ul>
+    <li>Visiting someone in hospital</li>
+    <li>Planting a seed or tree</li>
+    <li>Sharing your lunch</li>
+    <li>Helping someone carry their bags</li>
+    <li>Removing something harmful from the road</li>
+    <li>Smiling at someone — <em>"Smiling at your brother is sadaqah!"</em> (Hadith)</li>
+  </ul>
+  <div class="callout hadith"><div class="callout-title">Hadith</div>
+    <em>"On every joint of a person, there is a sadaqah every day the sun rises — and doing justice between two people is sadaqah."</em>
+  </div>
+
+  <h4>Respecting Elders</h4>
+  <p><strong>Elders</strong> include parents, grandparents, teachers, older siblings, and any older member of the community. The Prophet ﷺ said: <em>"He is not of us who does not respect our elders."</em> The Prophet ﷺ himself showed this by always offering his seat to older people.</p>
+  <div class="story-box">
+    <p>Once the Prophet ﷺ was about to use his siwak when an older man was also present. The Prophet ﷺ offered the siwak to the elder first, saying: <em>"Start with the elders."</em> He always honoured those who were older.</p>
+  </div>
+  <p><strong>Ways to Show Respect to Elders:</strong></p>
+  <ul>
+    <li>Stand up when an elder enters the room</li>
+    <li>Greet them first with Salam</li>
+    <li>Listen without interrupting</li>
+    <li>Offer your seat</li>
+    <li>Help them with tasks</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Give <strong>three examples</strong> of sadaqah that don't involve money.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>According to the hadith about the siwak, what did the Prophet ﷺ teach us?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Always go first in everything</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Give precedence (priority) to older people</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Only clean your teeth at home</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>Who are "elders"? Name at least <strong>four people</strong> in your life who fall into this category.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How can you show respect to an elder you see every day? Describe what you would do.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lessons 5–6</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 7 & 8 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lessons 7 &amp; 8</div>
+    <h3>The Best Neighbour &amp; Mindful Tongue</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Identify the rights of a neighbour in Islam</li>
+      <li>Understand how the tongue can harm others</li>
+      <li>Practise using my tongue righteously</li></ul>
+  </div>
+  <div class="callout quran">
+    <div class="callout-title">Qur'an 4:36</div>
+    <em>"...and do good to neighbours who are near, neighbours who are strangers, and the companion by your side."</em>
+  </div>
+  <h4>Eight Rights of Your Neighbour</h4>
+  <ol style="columns:2;font-size:10.5pt;margin-left:5mm;">
+    <li>Say Salam to them</li>
+    <li>Visit them when they are ill</li>
+    <li>Help them in hardship</li>
+    <li>Do not harm them</li>
+    <li>Share gifts and food</li>
+    <li>Congratulate them in happiness</li>
+    <li>Console them in sadness</li>
+    <li>Forgive their mistakes</li>
+  </ol>
+  <div class="story-box">
+    <p>The great scholar <strong>Imam Abu Hanifah</strong> had a neighbour — a shoemaker — who used to come home late at night and sing loudly, disturbing the Imam's rest. One night, the shoemaker was arrested. The next morning, Imam Abu Hanifah went to the ruler and paid for the shoemaker's release. The shoemaker was moved to tears — his neighbour had helped him despite everything. This is the character of a true Muslim neighbour.</p>
+  </div>
+
+  <h4>The Mindful Tongue</h4>
+  <div class="callout hadith"><div class="callout-title">Hadith</div>
+    <em>"A Muslim is one from whose tongue and hand other Muslims are safe."</em>
+  </div>
+  <p>The tongue can do great good — or great harm. Ways the tongue harms:</p>
+  <ul>
+    <li>Bullying and name-calling</li>
+    <li>Gossiping and spreading rumours</li>
+    <li>Lying</li>
+    <li>Sarcasm and mockery</li>
+    <li>Swearing and foul language</li>
+  </ul>
+  <p>Ways the tongue does good (righteous speech):</p>
+  <ul>
+    <li>Saying <strong>dhikr</strong> (remembrance of Allah)</li>
+    <li>Reciting <strong>Qur'an</strong></li>
+    <li>Apologising sincerely</li>
+    <li>Complimenting and encouraging others</li>
+  </ul>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">List</span>
+      <p>Name <strong>four rights</strong> your neighbour has over you.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What lesson does the story of Imam Abu Hanifah teach about being a good neighbour?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> A Muslim should only be kind to neighbours who are Muslim.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The tongue can cause as much harm as the hand.</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Name <strong>three ways</strong> you can use your tongue righteously today.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lessons 7–8</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 9, 10, 11 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lessons 9–11</div>
+    <h3>No Backbiting · No Bullying · No Stealing</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Define ghibah (backbiting) and explain why it is forbidden</li>
+      <li>Identify the three types of bullying and how to respond</li>
+      <li>Explain why stealing is haram and what to do instead</li></ul>
+  </div>
+  <h4>Ghibah — Backbiting</h4>
+  <p><strong>Ghibah</strong> means saying something TRUE but hurtful about a person behind their back — something they would dislike if they heard it. Even if it is true, Allah forbids it.</p>
+  <div class="callout quran"><div class="callout-title">Qur'an 49:12</div>
+    <em>"...and do not backbite one another. Would one of you like to eat the flesh of his dead brother? You would detest it."</em>
+  </div>
+  <p><strong>Before speaking about someone, ask yourself:</strong></p>
+  <ol><li>Is it true?</li><li>Is it kind?</li><li>Is it necessary?</li></ol>
+  <p>If the answer to all three is not "yes," stay quiet!</p>
+
+  <h4>Bullying</h4>
+  <p>Islam strictly forbids harming others. There are three types of bullying:</p>
+  <table>
+    <tr><th>Type</th><th>Examples</th></tr>
+    <tr><td><strong>Physical</strong></td><td>Hitting, pushing, taking belongings</td></tr>
+    <tr><td><strong>Verbal</strong></td><td>Name-calling, mocking, threats</td></tr>
+    <tr><td><strong>Emotional</strong></td><td>Excluding someone, spreading rumours</td></tr>
+  </table>
+  <p><strong>If you witness bullying:</strong> Speak up, reach out to the victim, involve a trusted adult — be a Buddy, not a Bystander!</p>
+
+  <h4>Stealing</h4>
+  <p>Stealing is <strong>haram</strong> (forbidden) and a major sin. Allah's Name <strong>Ar-Raqib</strong> (The Ever Watchful) reminds us He sees everything. When we want something we cannot have, we trust that Allah's plan for us is best. Envy and stealing never bring happiness — only du'a and honest effort do.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What is ghibah? Why is it forbidden even if what you say is true?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Connect the Terms</span>
+      <div class="connect-grid">
+        <div class="connect-col"><div class="connect-item">Physical bullying</div><div class="connect-item">Verbal bullying</div><div class="connect-item">Emotional bullying</div></div>
+        <div class="connect-line">····</div>
+        <div class="connect-col"><div class="connect-item">Leaving someone out on purpose</div><div class="connect-item">Name-calling and mockery</div><div class="connect-item">Hitting and pushing</div></div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>When you see someone being bullied, you should:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Walk away and ignore it</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Speak up, support the victim, and involve an adult</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Join in so no one targets you</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Why is stealing never justified, even if you really want something?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lessons 9–11</div>
+</div>
+
+<!-- ─────────────────────── AKHLAQ 12, 13, 14, 15 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Adab &amp; Akhlaq · Lessons 12–15</div>
+    <h3>Anger · Dhikr · Du'a · Morning Routine</h3>
+    <div class="domain-label">Adab &amp; Akhlaq</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Apply six methods to manage anger from the sunnah</li>
+      <li>Know the best words of dhikr and the du'a of Mu'adh</li>
+      <li>Understand du'a as a private conversation with Allah</li>
+      <li>Describe the Prophet's morning routine and morning adhkar</li></ul>
+  </div>
+  <h4>Managing Anger — Al-Halim</h4>
+  <p>The Prophet ﷺ repeated his advice: <em>"Do not get angry. Do not get angry. Do not get angry."</em> Anger can destroy relationships and lead to sin. Allah is <strong>Al-Halim</strong> (The Forbearing) — He has the power to punish but chooses patience. We should model this.</p>
+  <p><strong>Six Sunnah Methods to Manage Anger:</strong></p>
+  <ol style="columns:2;font-size:10.5pt;margin-left:5mm;">
+    <li>Say <em>A'udhu billahi min ash-shaytan</em></li>
+    <li>Sit down if you are standing</li>
+    <li>Lie down if sitting</li>
+    <li>Make wudu (cool water calms anger)</li>
+    <li>Drink water</li>
+    <li>Stay quiet — do not speak in anger</li>
+  </ol>
+
+  <h4>Dhikr — Remembering Allah</h4>
+  <div class="callout quran"><div class="callout-title">Qur'an 13:28</div>
+    <em>"Truly it is in the remembrance of Allah that hearts find peace."</em>
+  </div>
+  <p>The best words of dhikr:</p>
+  <div style="display:flex;gap:3mm;flex-wrap:wrap;margin:3mm 0;">
+    <div class="name-box" style="display:inline-block;"><span class="arabic-name" style="font-size:12pt;">سُبْحَانَ اللهِ</span><span class="translation">SubhanAllah — Glory be to Allah</span></div>
+    <div class="name-box" style="display:inline-block;"><span class="arabic-name" style="font-size:12pt;">الْحَمْدُ لله</span><span class="translation">Alhamdulillah — Praise be to Allah</span></div>
+    <div class="name-box" style="display:inline-block;"><span class="arabic-name" style="font-size:12pt;">اللهُ أَكْبَر</span><span class="translation">Allahu Akbar — Allah is the Greatest</span></div>
+  </div>
+
+  <h4>Du'a — A Private Conversation with Allah</h4>
+  <p>Du'a is the most direct form of worship. Allah says: <em>"Call upon Me and I will respond to you."</em> <strong>Best times for du'a:</strong> in sujud, between adhan and iqamah, after salah, when it rains.</p>
+
+  <h4>The Prophet's Morning Routine</h4>
+  <ol>
+    <li>Wake up and use the siwak</li>
+    <li>Make wudu</li>
+    <li>Pray Fajr</li>
+    <li>Stay in his place of prayer doing dhikr until the sun rises</li>
+    <li>Pray two rak'ahs (Duha)</li>
+    <li>Begin the day</li>
+  </ol>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Name <strong>three sunnah methods</strong> to cool down when you are feeling angry.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Multiple Choice</span>
+      <p>According to the Qur'an, hearts find peace in:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Eating good food</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The remembrance of Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Playing with friends</div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Free Response</span>
+      <p>What is the best time to make du'a? List <strong>two times</strong> from the lesson.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Ordering</span>
+      <p>Put the Prophet's morning routine in order (1–4):</p>
+      <div style="margin-left:5mm;font-size:11pt;">
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Stay in the prayer place doing dhikr</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Use the siwak</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ Pray Fajr</div>
+        <div style="padding:2mm;">___ Make wudu</div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>Write the meanings of SubhanAllah, Alhamdulillah, and Allahu Akbar.</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Adab &amp; Akhlaq · Lessons 12–15</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  DOMAIN 4 DIVIDER — SIRAH & STORIES                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="domain-divider">
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div style="font-family:'Amiri',serif;font-size:22pt;color:var(--gold);margin-bottom:2mm;">السيرة والقصص</div>
+    <h2>Domain Four<br>Sirah &amp; Stories</h2>
+    <div class="domain-tagline">"Indeed in their stories there is a lesson for people of understanding."<br><em style="font-size:10pt;">— Qur'an 12:111</em></div>
+    <div class="geo-row">◈ ◈ ◈ ◈ ◈</div>
+    <div class="img-placeholder" style="height:50mm;border-style:solid;">
+      ◈ Geometric Islamic star pattern — representing the light of prophetic stories
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── SIRAH L5 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 5</div>
+    <h3>Ibrahim Breaks the Idols</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe the beliefs of the people in Ibrahim's time</li>
+      <li>Retell the story of Ibrahim breaking the idols</li>
+      <li>Apply the lesson of bravery and standing for truth</li></ul>
+  </div>
+  <h4>A Land of Idols</h4>
+  <p>Long ago in Iraq, the people had gone far astray. Instead of worshipping Allah — the One True God — they worshipped stars, the sun, and stone statues. Ibrahim's ﷺ own father, <strong>Azar</strong>, was a carver of these idols. Ibrahim grew up surrounded by idol worship, but his heart knew there was something wrong.</p>
+
+  <h4>Ibrahim's Questions</h4>
+  <p>Young Ibrahim asked the people: <em>"Why do you worship things that cannot see, cannot hear, and cannot help you? These are just stones — they cannot do anything for you!"</em> The people were furious. They did not want to hear the truth.</p>
+
+  <h4>The Great Test</h4>
+  <p>One day, when the people went to their festival and the temple was empty, Ibrahim entered and smashed all the idols — except the largest one. He placed the axe in the hand of the largest idol.</p>
+  <p>When the people returned and saw the destruction, they asked: <em>"Who did this to our gods?"</em> Someone said: "We heard a youth named Ibrahim talking about them."</p>
+  <p>They brought Ibrahim and demanded: "Did you do this?" Ibrahim replied: <em>"Ask the big one — he has the axe!"</em> The people knew their idol could not speak, but they refused to admit the truth.</p>
+
+  <h4>Through the Fire</h4>
+  <p>Filled with rage, the people built the biggest fire they had ever made and threw Ibrahim ﷺ into it. But Allah commanded: <em>"O fire, be cool and safe upon Ibrahim!"</em> The fire did not burn him. He walked out unharmed — calm and protected by Allah.</p>
+
+  <div class="callout" style="background:#fff8e1;border-left:5px solid var(--gold);">
+    <div class="callout-title">Lesson from This Story</div>
+    Do what is right even when you stand alone. Be brave like Ibrahim ﷺ — truth is always worth defending, and Allah always protects those who stand for it.
+  </div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What did the people of Ibrahim's town worship? Why is this wrong according to Islam?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What did Ibrahim do in the temple? Why did he leave the biggest idol untouched?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What happened when Ibrahim was thrown into the fire?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> He was badly burned</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Allah made the fire cool and safe — Ibrahim was unharmed</div>
+      <div class="mc-option"><div class="mc-bubble"></div> An angel pulled him out quickly</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What lesson does this story teach us about standing up for the truth?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 5</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L6 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 6</div>
+    <h3>Ibrahim Searches for the Truth</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe Ibrahim's journey of reasoning to find his Lord</li>
+      <li>Explain why Allah chose Ibrahim as His close friend</li>
+      <li>Apply the lesson of using reason to find truth</li></ul>
+  </div>
+  <h4>Allah Chooses Ibrahim as His Friend</h4>
+  <p>Allah chose <strong>Ibrahim ﷺ</strong> as His Prophet and gave him the special title <strong>Khalilullah</strong> — the Close Friend of Allah. But this friendship was earned through Ibrahim's sincere search for truth, his bravery, and his complete trust in Allah.</p>
+
+  <h4>The Star, the Moon, and the Sun</h4>
+  <p>One night, young Ibrahim looked up at the sky, searching for his Lord. He observed a bright star and thought: <em>"Could this be my Lord?"</em> But when the star disappeared with the night, he said: <em>"I do not love things that disappear."</em></p>
+  <p>Then the moon rose — beautiful and full. He said: <em>"Could this be my Lord?"</em> But when the moon set, he rejected it for the same reason.</p>
+  <p>In the morning, the sun appeared — far bigger and brighter. He said: <em>"Could this be my Lord — it is the greatest?"</em> But when the sun set, Ibrahim ﷺ declared:</p>
+  <div class="callout quran"><div class="callout-title">Qur'an 6:79</div>
+    <em>"I have turned my face towards the One who created the heavens and the earth, as a true believer, and I am not of those who associate partners with Allah."</em>
+  </div>
+  <h4>The Lesson: Think and Reason</h4>
+  <p>Ibrahim used the gift of <strong>reason ('aql)</strong> to find the truth. He did not blindly follow what his people believed. He observed, thought carefully, and arrived at the truth: only Allah — who never disappears, never weakens, and never changes — can be the True God.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Ordering</span>
+      <p>Number the objects Ibrahim observed in the order he considered them:</p>
+      <div style="margin-left:5mm;font-size:11pt;">
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ The Sun</div>
+        <div style="padding:2mm;border-bottom:1px solid #ddd;">___ A bright Star</div>
+        <div style="padding:2mm;">___ The Moon</div>
+      </div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>Why did Ibrahim reject the star, the moon, and the sun as his Lord?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>The title Khalilullah means:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The Messenger of Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The Close Friend of Allah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> The Prophet of Allah</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What does this story teach us about how to think about the world around us?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 6</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L7 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 7</div>
+    <h3>Ibrahim Moves His Family to Makkah</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain why Ibrahim moved Hajar and Isma'il to Makkah</li>
+      <li>Retell the miracle of Zamzam</li>
+      <li>Apply the lesson of trusting Allah completely</li></ul>
+  </div>
+  <h4>A New Journey Begins</h4>
+  <p>After his people refused to listen and his father threatened him, Ibrahim ﷺ left Iraq, trusting Allah to guide him. He married a righteous woman named <strong>Hajar</strong>, and they were blessed with a son — <strong>Isma'il ﷺ</strong>.</p>
+
+  <h4>The Desert Valley</h4>
+  <p>Allah commanded Ibrahim to take baby Isma'il and his mother Hajar to a remote, empty valley — what would become <strong>Makkah</strong>. When Ibrahim began to leave them there, Hajar called after him: <em>"O Ibrahim! Are you leaving us in this valley where there is no person and nothing?"</em></p>
+  <p>Ibrahim ﷺ did not turn back — for he knew it was Allah's command. Hajar then asked: <em>"Has Allah commanded you to do this?"</em> He nodded. Hajar calmly responded: <em>"Then Allah will not abandon us."</em></p>
+
+  <h4>The Miracle of Zamzam</h4>
+  <p>Soon, baby Isma'il became thirsty. Hajar ran desperately between the hills of <strong>Safa and Marwah</strong> seven times, searching for water. Then, where baby Isma'il's feet had been kicking the ground, water suddenly gushed up from the earth — the <strong>Zamzam well</strong>! It has never dried up since.</p>
+  <div class="fact-box"><strong>The Well of Zamzam:</strong> Zamzam water still flows today in Masjid al-Haram in Makkah — billions of people have drunk from it over the centuries. It is a living miracle from Allah!</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why did Ibrahim leave Hajar and Isma'il in the desert valley?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What was Hajar's response when Ibrahim confirmed it was Allah's command? What does this tell us about her character?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>The Zamzam well first appeared:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> When Ibrahim dug the earth</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Where baby Isma'il's feet kicked the ground</div>
+      <div class="mc-option"><div class="mc-bubble"></div> When an angel struck the earth</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How did Sa'y (running between Safa and Marwah) become a ritual in Hajj today? What does it remind us of?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 7</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L8 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 8</div>
+    <h3>Ibrahim &amp; Isma'il Obey Allah</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Retell the story of the great sacrifice</li>
+      <li>Explain the origin of the Eid al-Adha sacrifice</li>
+      <li>Apply the lesson of loving Allah above all else</li></ul>
+  </div>
+  <h4>The Dream</h4>
+  <p>When Isma'il ﷺ had grown into a young man, Ibrahim ﷺ had a dream — and the dreams of prophets are a form of revelation from Allah. In the dream, Ibrahim was commanded to <strong>sacrifice his beloved son Isma'il</strong>.</p>
+  <p>Ibrahim told his son about the dream. Young Isma'il ﷺ did not hesitate. He said: <em>"O my father! Do what you are commanded. You will find me, if Allah wills, among the steadfast."</em></p>
+
+  <h4>Shaytan Tries to Stop Them</h4>
+  <p>As they walked to the place of sacrifice, <strong>Shaytan</strong> appeared three times, trying to persuade Ibrahim and Hajar to disobey Allah. Each time, they rejected him by throwing <strong>seven stones</strong> at him. This is the origin of the Hajj ritual of <strong>Rami al-Jamarat</strong> (stoning the pillars).</p>
+
+  <h4>Allah's Mercy — The Ram</h4>
+  <p>As Ibrahim ﷺ prepared to carry out the sacrifice, Allah sent Angel Jibril with a <strong>ram (sheep)</strong> to be sacrificed instead. Ibrahim and Isma'il had passed the greatest test — their love for Allah was greater than their love for each other. Allah was pleased with them.</p>
+
+  <div class="callout quran"><div class="callout-title">Qur'an 37:107</div>
+    <em>"And We ransomed him with a great sacrifice."</em>
+  </div>
+
+  <p>This is why, every year on <strong>Eid al-Adha</strong>, Muslims around the world sacrifice an animal — to remember the obedience of Ibrahim and Isma'il ﷺ and to show that we too love Allah above everything.</p>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>What did Ibrahim ﷺ see in his dream? Why did he take this dream seriously?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What was Isma'il's response to his father? What does this tell us about his character?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What did Allah send instead of Isma'il being sacrificed?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> A camel</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A ram (sheep)</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A goat</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>How does the story of Ibrahim and Isma'il connect to Eid al-Adha today?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>What does this story teach about the meaning of true love for Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 8</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L9 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 9</div>
+    <h3>Ibrahim &amp; Isma'il Build the Ka'bah</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Explain why Allah commanded the Ka'bah to be built</li>
+      <li>Identify Maqam Ibrahim and al-Hajar al-Aswad</li>
+      <li>Understand the Ka'bah's continuing significance for Muslims</li></ul>
+  </div>
+  <h4>The Command to Build</h4>
+  <p>Allah commanded Ibrahim ﷺ: <em>"Purify My House for those who circle it, stand in prayer, and bow and prostrate."</em> Together, Ibrahim and his son Isma'il ﷺ began building the <strong>Ka'bah</strong> — the House of Allah — in the valley of Makkah.</p>
+
+  <h4>Building Together</h4>
+  <p>Father and son worked side by side. They climbed hills, carried heavy stones from the mountains, and laid them with their own hands. As the walls grew taller, Isma'il found a large stone for Ibrahim to stand on as he laid the higher stones. That stone is called <strong>Maqam Ibrahim</strong> — it still exists in the Haram today, and you can see the imprint of his feet!</p>
+
+  <h4>Their Du'a While Building</h4>
+  <div class="callout quran"><div class="callout-title">Qur'an 2:127</div>
+    <em>"Our Lord, accept [this] from us. Indeed You are the All-Hearing, the All-Knowing."</em>
+  </div>
+  <p>They did not just build — they made du'a throughout. This teaches us: do your best work AND ask Allah to accept it.</p>
+
+  <h4>Al-Hajar al-Aswad — The Black Stone</h4>
+  <p>Allah sent a special white stone from Jannah for Ibrahim to place in the corner of the Ka'bah. Over time, it absorbed the sins of the people and turned black. This is <strong>al-Hajar al-Aswad</strong> (the Black Stone). Pilgrims touch or point to it during tawaf as a sunnah.</p>
+
+  <div class="fact-box"><strong>Today:</strong> Muslims worldwide face the Ka'bah during every salah. During Hajj, they circle it seven times (tawaf). The Ka'bah built by Ibrahim and Isma'il unites over 2 billion Muslims every single day.</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why did Allah command Ibrahim to build the Ka'bah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What is Maqam Ibrahim? Why is it special?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>What colour was al-Hajar al-Aswad when it first came from Jannah?</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Black</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Gold</div>
+      <div class="mc-option"><div class="mc-bubble"></div> White</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Ibrahim and Isma'il made du'a while they were building. What does this teach us about combining hard work with du'a?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Free Response</span>
+      <p>How does the Ka'bah connect Muslims all over the world?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 9</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L10 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 10</div>
+    <h3>Ishaq Is Born</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Retell the story of the angels' visit and the glad tidings</li>
+      <li>Understand the family of Ibrahim ﷺ</li>
+      <li>Apply the lesson that nothing is impossible for Allah</li></ul>
+  </div>
+  <h4>The Visitors</h4>
+  <p>Ibrahim ﷺ and his wife Sarah lived in Canaan (Palestine). They were both very old and had no children together — something that weighed heavily on Sarah's heart. One day, three visitors arrived at their home.</p>
+  <p>Ibrahim ﷺ, always generous, immediately prepared a meal — roasted meat — and presented it to his guests. But the visitors did not eat. This made Ibrahim feel uneasy, as refusing food was a strange sign.</p>
+
+  <h4>They Are Angels!</h4>
+  <p>The visitors then revealed themselves: <em>"Do not fear — we are angels, sent by Allah."</em> They had a mission. They brought Ibrahim a wonderful message: <em>"We give you glad tidings of a knowing son named <strong>Ishaq</strong>!"</em></p>
+  <p>Sarah, listening nearby, was astounded. She said: <em>"Woe to me! Shall I give birth when I am an old woman and my husband is an old man? This would be a strange thing!"</em></p>
+  <p>The angels replied: <em>"Do you wonder at the decree of Allah? The mercy and blessings of Allah be upon you, O people of the household. Indeed, He is Praiseworthy and Honourable."</em></p>
+
+  <h4>The Birth of Ishaq ﷺ</h4>
+  <p>Just as Allah promised, Sarah gave birth to a baby boy — <strong>Ishaq</strong> (Isaac) ﷺ. He grew to be truthful, kind, and was chosen as a Prophet of Allah, calling people in Palestine to worship Allah alone.</p>
+
+  <h4>The Family of Ibrahim ﷺ</h4>
+  <table>
+    <tr><th>Wife</th><th>Son</th><th>Became</th></tr>
+    <tr><td>Hajar</td><td>Isma'il ﷺ</td><td>Prophet — ancestor of the Arabs and Prophet Muhammad ﷺ</td></tr>
+    <tr><td>Sarah</td><td>Ishaq ﷺ</td><td>Prophet — ancestor of the Israelite prophets</td></tr>
+  </table>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>Why were the visitors strange guests? What made Ibrahim feel uneasy?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What was the good news the angels brought Ibrahim? Why was Sarah shocked?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>Ishaq ﷺ was the son of Ibrahim and:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> Hajar</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Sarah</div>
+      <div class="mc-option"><div class="mc-bubble"></div> Maryam</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>What lesson does the birth of Ishaq teach us about what is possible for Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">Connect the Terms</span>
+      <p>Match each mother to her son.</p>
+      <div class="connect-grid">
+        <div class="connect-col"><div class="connect-item">Hajar</div><div class="connect-item">Sarah</div></div>
+        <div class="connect-line">····</div>
+        <div class="connect-col"><div class="connect-item">Ishaq ﷺ</div><div class="connect-item">Isma'il ﷺ</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 10</div>
+</div>
+
+<!-- ─────────────────────── SIRAH L14 ─────────────────────── -->
+<div class="page">
+  <div class="lesson-header">
+    <div class="lesson-number">Sirah &amp; Stories · Lesson 14</div>
+    <h3>'Isa Amazes Everyone</h3>
+    <div class="domain-label">Sirah</div>
+  </div>
+  <div class="lesson-objectives"><strong>By the end of this lesson I will be able to:</strong>
+    <ul><li>Describe Maryam's devotion and the angel's announcement</li>
+      <li>Retell the birth of 'Isa ﷺ and Allah's provision for Maryam</li>
+      <li>Understand that 'Isa ﷺ is a Prophet of Allah — not divine</li></ul>
+  </div>
+  <h4>Maryam — A Devoted Worshipper</h4>
+  <p><strong>Maryam</strong> (Mary) — the mother of Prophet 'Isa ﷺ — was one of the greatest women who ever lived. She spent her life in prayer, remembrance of Allah, and obedience. The Qur'an dedicates an entire surah to her name. She was known for her complete purity and devotion.</p>
+
+  <h4>The Angel Appears</h4>
+  <p>One day, Angel Jibril appeared to Maryam in the form of a man. Frightened, she sought refuge in Allah: <em>"I seek refuge with the Most Merciful from you, if you are God-fearing!"</em></p>
+  <p>Jibril reassured her: <em>"I am only the messenger of your Lord to give you [news of] a pure son."</em> He explained that Allah had decreed she would have a baby — a prophet — by His command alone, without a father.</p>
+  <div class="callout quran"><div class="callout-title">Qur'an 19:21</div>
+    <em>"He said: Thus [it will be]. Your Lord says: It is easy for Me, and We will make him a sign to the people and a mercy from Us. And it is a matter already decreed."</em>
+  </div>
+
+  <h4>The Birth of 'Isa ﷺ</h4>
+  <p>Maryam travelled away from Jerusalem. She gave birth to baby 'Isa ﷺ near a palm tree. Exhausted and overwhelmed, Maryam felt alone. But Allah provided:</p>
+  <ul>
+    <li>A <strong>stream of fresh water</strong> flowed beside her</li>
+    <li>Fresh <strong>dates fell</strong> from the palm tree for her to eat</li>
+    <li>Jibril comforted her: <em>"Do not grieve! Your Lord has placed beneath you a stream. Shake the palm tree — it will drop fresh dates for you. Eat, drink, and be comforted."</em></li>
+  </ul>
+
+  <h4>An Important Belief</h4>
+  <div class="fact-box"><strong>Islamic Belief:</strong> 'Isa ﷺ (Jesus) is a great Prophet of Allah — honoured in the Qur'an and beloved to Muslims. However, he is not the son of God or divine. He was a human prophet, created miraculously by Allah's command, just as Adam ﷺ was created from clay. Islam honours 'Isa ﷺ while affirming that Allah alone is One.</div>
+
+  <div class="questions-section">
+    <div class="questions-title">Check Your Understanding</div>
+    <div class="question"><span class="q-num">1.</span><span class="q-type">Free Response</span>
+      <p>How is Maryam described in the Qur'an? What made her special?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">2.</span><span class="q-type">Free Response</span>
+      <p>What did Allah provide for Maryam after the birth of 'Isa ﷺ?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">3.</span><span class="q-type">Multiple Choice</span>
+      <p>In Islam, 'Isa ﷺ is believed to be:</p>
+      <div class="mc-option"><div class="mc-bubble"></div> The son of God</div>
+      <div class="mc-option"><div class="mc-bubble"></div> A great Prophet of Allah — a human being</div>
+      <div class="mc-option"><div class="mc-bubble"></div> An angel sent to earth</div>
+    </div>
+    <div class="question"><span class="q-num">4.</span><span class="q-type">Free Response</span>
+      <p>Maryam was frightened and overwhelmed during the birth, yet Allah took care of her completely. What does this tell us about Allah?</p>
+      <div class="answer-lines"></div><div class="answer-lines"></div>
+    </div>
+    <div class="question"><span class="q-num">5.</span><span class="q-type">True / False</span>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Muslims do not believe in Prophet 'Isa ﷺ.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> The birth of 'Isa ﷺ was a miracle from Allah.</div>
+      <div class="tf-row"><div class="tf-box">T</div><div class="tf-box">F</div> Maryam is mentioned in the Qur'an as a devoted and pure woman.</div>
+    </div>
+  </div>
+  <div class="page-footer">Islamic Studies · Grade 3 · Sirah &amp; Stories · Lesson 14</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  BACK COVER                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="arabic-basmala" style="font-size:20pt;">الْحَمْدُ للهِ رَبِّ الْعَالَمِينَ</div>
+  <div class="geo-band"></div>
+  <div class="star-row">✦ ✦ ✦</div>
+  <h1 style="font-size:24pt;">All Praise Is Due to Allah,<br>Lord of All the Worlds</h1>
+  <p style="color:rgba(255,255,255,.75);max-width:130mm;text-align:center;margin-top:6mm;font-size:11pt;">
+    May this textbook be a means of drawing every student closer to Allah, closer to the sunnah of our beloved Prophet ﷺ, and closer to the beauty of Islam.
+  </p>
+  <div class="geo-band" style="margin-top:8mm;"></div>
+  <p style="color:rgba(255,255,255,.5);font-size:9pt;margin-top:4mm;">Islamic Studies · Grade 3 · Four Domains · Complete Curriculum</p>
+</div>
+
+</body>
+</html>
